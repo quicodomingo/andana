@@ -110,7 +110,7 @@ The knob is on the **right side** of the case, like a radio tuning knob. Turning
 - **Display:** 1024×600. No software rotation if the physical mount works (3.4).
 - **Input:** encoder over I2C (polling or interrupt), mapped to an LVGL input device.
 - **Storage:** NVS for settings and secrets; a flash file system partition (e.g. LittleFS) for installed widgets.
-- **Networking:** Wi-Fi via ESP-Hosted (C6). HTTPS client; WebSocket client for streaming sources (AIS).
+- **Networking:** Wi-Fi via ESP-Hosted (C6). HTTPS client; WebSocket client only if a future source needs streaming.
 
 ### 5.3 Setup flow
 
@@ -182,11 +182,11 @@ Verify every endpoint, licence and rate limit before implementing. Users bring t
 
 | Widget | Source (to verify) | Notes |
 |---|---|---|
-| **Metro and bus** | TMB open API (developer key) | Next departures for chosen stops; line colour badges |
+| **Clock and weather** | Weather API (e.g. Open-Meteo) | **First widget** and idle screen. Weather pictogram set (draft in `design/mockups/pictograms.js`) |
+| **Metro and bus** | TMB API (free developer key; real-time metro "iMetro" and bus "iBus"). Docs need login: register and verify endpoints, delay fields and whether service alerts exist | The user sets their stop in settings; add the widget twice for two stops. Next departures, line colour badges, delays as a muted note, incidents in the bottom strip (if the API gives them) |
 | **Planes overhead** | ADS-B feeds (e.g. adsb.lol, OpenSky) | Aircraft near a location: airline, route, altitude; mini map |
-| **Ships** | AIS via aisstream.io (WebSocket, key) | Ships near the port of Barcelona; mini map. Keep the stream open only while visible |
+| **Ships** | **Port de Barcelona open data** (no key, CC BY-SA 4.0, hourly): datasets "Arrivals and departures scheduled for today" (incl. ferries) and "Arrivals planned for the next 7 days". Fields: ship name, IMO, type, flag, operator (`NAVIERA`), consignee, origin and destination port, ETA, ETD, terminal, berth, length, beam, draught. No cargo, no photos, no live position | Arrivals and departures: next movement big, then the next three. Credit "Data: Port de Barcelona" in the About screen and website (licence). aisstream.io was dropped: it shuts down on 2026-12-31 |
 | **My day** | iCal URL(s) + weather API (e.g. Open-Meteo) | Timeline of today plus current weather. Recurring events (RRULE) are the hard part |
-| **Clock / weather** | Weather API | Default idle screen |
 
 **Brainstorm (candidates, mostly JSON widgets, good AI-authoring demos)**
 

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Ships</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .kind { position: absolute; left: 0; top: 46px; }
+  .hero { position: absolute; left: 0; top: 76px; }
+  .what { position: absolute; left: 0; top: 228px; width: 460px; }
+  .list { position: absolute; left: 500px; right: 0; top: 46px; }
+  .list .item { padding: 10px 0; white-space: nowrap; }
+  .list .item .row { gap: 12px; }
+</style>
+<script>
+  /* Data: Port de Barcelona open data (CC BY-SA 4.0): ship name, type, operator (NAVIERA),
+     origin / destination port, ETA / ETD, terminal, length. No cargo, no photos. */
+  window.PAGE = { index: 3, count: 5 };
+  window.STRINGS = {
+    ca: { label: 'Port de Barcelona · avui 38 escales', kind: 'Arriba', type: 'Ferri · Baleària', from: 'Des de Palma · Terminal Ponent · 186 m',
+          k1: 'Surt', d1: 'Creuer · a Marsella', k2: 'Arriba', d2: 'Ferri · des de Maó', k3: 'Surt', d3: 'Contenidors · a Gènova' },
+    es: { label: 'Puerto de Barcelona · hoy 38 escalas', kind: 'Llega', type: 'Ferry · Baleària', from: 'Desde Palma · Terminal Poniente · 186 m',
+          k1: 'Sale', d1: 'Crucero · a Marsella', k2: 'Llega', d2: 'Ferry · desde Mahón', k3: 'Sale', d3: 'Contenedores · a Génova' },
+    en: { label: 'Port of Barcelona · 38 calls today', kind: 'Arriving', type: 'Ferry · Baleària', from: 'From Palma · Ponent terminal · 186 m',
+          k1: 'Leaves', d1: 'Cruise · to Marseille', k2: 'Arrives', d2: 'Ferry · from Maó', k3: 'Leaves', d3: 'Containers · to Genoa' }
+  };
+</script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Port de Barcelona · avui 38 escales</div>
+
+    <div class="kind t-s" data-t="kind">Arriba</div>
+    <div class="hero t-l">16:30</div>
+    <div class="what">
+      <div class="t-m">Ciudad de Palma</div>
+      <div class="t-s" data-t="type">Ferri · Baleària</div>
+      <div class="t-s muted" data-t="from">Des de Palma · Terminal Ponent · 186 m</div>
+    </div>
+
+    <div class="list">
+      <div class="item divider">
+        <div class="row"><span class="t-m">18:00</span><span class="t-s muted" data-t="k1">Surt</span></div>
+        <div class="t-s muted" data-t="d1">Creuer · a Marsella</div>
+      </div>
+      <div class="item divider">
+        <div class="row"><span class="t-m">22:15</span><span class="t-s muted" data-t="k2">Arriba</span></div>
+        <div class="t-s muted" data-t="d2">Ferri · des de Maó</div>
+      </div>
+      <div class="item divider">
+        <div class="row"><span class="t-m">23:30</span><span class="t-s muted" data-t="k3">Surt</span></div>
+        <div class="t-s muted" data-t="d3">Contenidors · a Gènova</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

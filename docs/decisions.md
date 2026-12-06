@@ -4,6 +4,12 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Ships use Port de Barcelona open data, not AIS.** aisstream.io shuts down on 2026-12-31 and no longer issues keys. The port data is free, keyless, hourly and richer (operator, origin, destination, terminal). Trade-off: no live positions or map for ships in v1.
+- **Ships widget shows arrivals and departures.** Cargo and photos are not in the data; photos could come later from another source (to research).
+- **Metro: one stop per widget, set in settings;** add the widget twice for two stops. Show delays and service incidents if the TMB API provides them (to verify after registering).
+- **Planes keep the mini map.**
+- **Clock and weather is the first widget** and the idle screen.
+- **Weather pictogram set:** one stroke, square ends, 48 grid, two sizes (96 and 40 px). Draft v1 in the mockups.
 - **Navigation indicator: vertical dots on the right side.** Preferred over the scale after comparing mockups; vertical matches the up and down turn of the side knob, and it sits next to the knob. The bottom strip is free for content.
 - **Case shape follows `docs/mockup.png`**: screen leaning back, low wedge, large knob low on the right side. Later AI renders that drift from it (taller, upright box) are not the reference.
 - **Navigation indicator not decided.** The scale and needle from the design system is a proposal, not adopted. Supersedes the "navigation" line below.

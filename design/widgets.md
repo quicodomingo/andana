@@ -15,16 +15,21 @@ Orange appears only when you must act now (leave, go to the meeting). Most scree
 
 These are the same blocks the JSON widgets will use (`big-number`, `list`, `list-with-badge`, `text`, plus a map for native widgets), so a community widget looks like these.
 
-## v1 widgets
+## v1 widgets (in this order)
 
 | Widget | Question | Big thing | Rows | Orange when | Press (enter) |
 |---|---|---|---|---|---|
-| Metro and bus | When is my next train? | Minutes to next departure | 2 more departures | Leave now (under 2 to 3 min, configurable) | Switch stop or direction |
-| Planes overhead | What is that plane? | Altitude of the closest plane | 2 other planes | Never | Bigger map |
-| Ships | What is arriving at the port? | Time of next arrival | 3 next arrivals | Never (maybe a ship entering now) | List of ships in port |
+| Clock and weather (first, idle) | What time is it, what is it like outside? | Time | Now (pictogram 96 px) + next 3 hours (40 px) | Never (maybe rain soon) | Week forecast |
+| Metro and bus | When is my next train? | Minutes to next departure | 2 more departures; delays as muted "+3 min"; incident in the bottom strip | Leave now (under 2 to 3 min, configurable) | Other direction / lines at the stop |
+| Planes overhead | What is that plane? | Altitude of the closest plane | 2 other planes + mini map | Never | Bigger map |
+| Ships | What is arriving or leaving the port? | Time of next movement | Next 3 arrivals and departures; ship, type, operator, port, terminal | Never | Full list for today |
 | My day | What is next today? | None: a list | 4 events, past ones muted | Event starts in under 5 min | Scroll the day |
-| Clock and weather | What time is it, what is it like outside? | Time | Next 3 hours | Never (maybe rain soon) | Week forecast |
 | Quick settings (long press) | Change a setting | None | 4 settings + QR | Selected row | Change value |
+
+### Data notes
+
+- **Metro:** one stop per widget, chosen in settings (add the widget twice for two stops). TMB real-time APIs (iMetro, iBus) need a free developer account; their docs are behind login. To verify: delay fields, and whether service alerts are available.
+- **Ships:** Port de Barcelona open data, free, no key, hourly, CC BY-SA 4.0. Has ship name, type, flag, operator, consignee, origin and destination port, ETA/ETD, terminal, length. No cargo, no photos, no live position. Photos: to research (for example Wikimedia Commons by IMO number). aisstream.io (live AIS) shuts down on 2026-12-31.
 
 ## Candidates (JSON widgets, for the AI widget kit)
 
@@ -47,11 +52,17 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 - **Three sizes are enough.** No screen needed a fourth size.
 - **Line colours are approximate.** Get TMB's official values before the firmware.
 
-## Open questions for Quico
+## Decided (2026-12-07)
 
-1. ~~Navigation indicator~~: decided 2026-12-07, vertical dots on the right (knob side). Next: use the freed bottom 120 px.
-2. **Metro:** one stop per widget, or several stops in one (turn when "entered")?
-3. **Planes:** is the mini map worth it, or is text enough? The map is the heaviest thing to draw.
-4. **Ships:** arrivals timetable (as now) or "ships in the port right now"?
-5. **Clock and weather:** is this the idle screen that shows when no widget is chosen, or just another widget?
-6. **Weather icons:** none (as now) or a small pictogram set?
+1. Navigation indicator: vertical dots on the right, knob side.
+2. Metro: one stop per widget, set in settings. Show delays and incidents if the API allows.
+3. Planes: keep the mini map.
+4. Ships: arrivals and departures, with as much ship detail as the port data gives.
+5. Clock and weather: first widget and idle screen.
+6. Weather: pictogram set (draft v1).
+
+## Still open
+
+- Use of the bottom strip (free since the dots moved to the side): incidents only, or more rows?
+- Ship photos: is there a free, licensed source?
+- Official TMB line colours.

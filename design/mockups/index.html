@@ -29,6 +29,9 @@
   .thumb { width: 512px; height: 300px; overflow: hidden; background: #1C1C1B; }
   .thumb iframe { width: 1024px; height: 600px; border: 0; transform: scale(0.5); transform-origin: 0 0; pointer-events: none; }
   .cell .name { margin-top: 10px; font-weight: 600; }
+  .pictos { display: grid; grid-template-columns: repeat(5, 200px); gap: 16px; margin-top: 24px; }
+  .pictos .p { background: #1C1C1B; color: #EDECE8; padding: 24px; display: grid; grid-template-columns: 96px 40px; gap: 16px; align-items: end; }
+  .pictos .n { grid-column: 1 / 3; font: 500 14px "Hanken Grotesk", sans-serif; color: #A3A39F; }
   .cell .note { font-size: 15px; color: #4A4A47; }
 </style>
 </head>
@@ -48,24 +51,29 @@
   <p>Turn the knob with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel over the screen. Long press: <kbd>Q</kbd> opens quick settings, press again to go back. Widgets swap in one frame; only the indicator moves.</p>
   <div class="device" id="device"></div>
 
+  <h2>Weather pictograms (draft)</h2>
+  <p>One stroke, square ends, drawn on a 48 grid. Two sizes on the device: 96 px (now) and 40 px (rows).</p>
+  <div class="pictos" id="pictos"></div>
+
   <h2>All screens</h2>
   <div class="grid" id="grid"></div>
 
+<script src="pictograms.js"></script>
 <script src="mockup.js"></script>
 <script>
   var WIDGETS = [
-    { file: '01-metro.html', name: 'Metro and bus', note: 'Next departure big, in orange when you must leave now. Two more below.' },
-    { file: '02-planes.html', name: 'Planes overhead', note: 'Closest plane: altitude, flight, route. Mini map with the coast.' },
-    { file: '03-ships.html', name: 'Ships', note: 'Next arrival at the port big, then the next three.' },
-    { file: '04-my-day.html', name: 'My day', note: 'Today as a list. The next event turns orange 5 minutes before.' },
-    { file: '05-clock-weather.html', name: 'Clock and weather', note: 'Idle screen: time, date, now, next three hours.' }
+    { file: '01-clock-weather.html', name: 'Clock and weather', note: 'First widget and idle screen: time, date, weather now and the next three hours, with pictograms.' },
+    { file: '02-metro.html', name: 'Metro and bus', note: 'Your stop (set in settings). Next departure big, orange when you must leave. Delays as a muted note, incidents in the bottom strip.' },
+    { file: '03-planes.html', name: 'Planes overhead', note: 'Closest plane: altitude, flight, route. Mini map with the coast.' },
+    { file: '04-ships.html', name: 'Ships', note: 'Next arrival or departure big, with ship, type, operator, port and terminal. Port of Barcelona open data.' },
+    { file: '05-my-day.html', name: 'My day', note: 'Today as a list. The next event turns orange 5 minutes before.' }
   ];
   var SETTINGS = { file: '06-quick-settings.html', name: 'Quick settings', note: 'Long press. Orange bar marks the selected row. QR opens the settings site.' };
 
   var params = new URLSearchParams(location.search);
   var state = {
     lang: ['ca', 'es', 'en'].indexOf(params.get('lang')) >= 0 ? params.get('lang') : 'ca',
-    nav: ['scale', 'dots', 'none'].indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'scale',
+    nav: ['scale', 'dots', 'none'].indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'dots',
     index: 0,
     settings: false
   };
@@ -146,6 +154,10 @@
   }, { passive: false });
 
   build();
+
+  document.getElementById("pictos").innerHTML = Picto.names.map(function (n) {
+    return '<div class="p"><div class="big">' + Picto.svg(n, 96) + '</div><div class="small">' + Picto.svg(n, 40) + '</div><div class="n">' + n + '</div></div>';
+  }).join("");
 </script>
 </body>
 </html>

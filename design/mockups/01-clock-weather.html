@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Clock and weather</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .hero { position: absolute; left: 0; top: 46px; }
+  .date { position: absolute; left: 0; top: 198px; }
+  .weather { position: absolute; left: 520px; right: 0; top: 46px; }
+  .weather .now { display: flex; align-items: center; gap: 24px; white-space: nowrap; }
+  .weather .hours { margin-top: 24px; }
+  .weather .hours .row { height: 64px; gap: 24px; }
+  .weather .hours .h { width: 72px; }
+</style>
+<script>
+  window.PAGE = { index: 0, count: 5 };
+  window.STRINGS = {
+    ca: { date: 'Dimarts 8 de desembre', city: 'Barcelona', now: 'Sol', range: 'Màx 17° · Mín 9°' },
+    es: { date: 'Martes 8 de diciembre', city: 'Barcelona', now: 'Sol', range: 'Máx 17° · Mín 9°' },
+    en: { date: 'Tuesday 8 December', city: 'Barcelona', now: 'Sunny', range: 'High 17° · Low 9°' }
+  };
+</script>
+<script src="pictograms.js"></script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="city">Barcelona</div>
+    <div class="hero t-l">16:30</div>
+    <div class="date t-m" data-t="date">Dimarts 8 de desembre</div>
+
+    <div class="weather">
+      <div class="now">
+        <span data-picto="clear" data-size="96"></span>
+        <span class="t-m">14°</span>
+      </div>
+      <div class="t-s muted" data-t="range">Màx 17° · Mín 9°</div>
+      <div class="hours">
+        <div class="row divider t-s"><span class="h">17:00</span><span data-picto="partly-cloudy" data-size="40"></span><span>13°</span></div>
+        <div class="row divider t-s"><span class="h">18:00</span><span data-picto="cloudy" data-size="40"></span><span>12°</span></div>
+        <div class="row divider t-s"><span class="h">19:00</span><span data-picto="rain" data-size="40"></span><span>11°</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
