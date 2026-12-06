@@ -53,7 +53,7 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 - **Three sizes are enough.** No screen needed a fourth size.
 - **One grid for every screen.** 12 columns over 800 px; the right column starts at column 8 (476 px); its first line hangs from the big number's cap top. Values that don't fit in three languages get shorter, not smaller ("22–07 h").
 - **Align big numbers by their ink.** A "1" at 160 px starts 17 px right of its box. Big numbers are shifted by their first glyph's side bearing; gaps are baseline to cap top (32 px around the big number).
-- **Line colours are approximate.** Get TMB's official values before the firmware.
+- **Line colours are official** (TMB API, `COLOR_LINIA`). L9 orange `#FB712B` is very close to our `signal` orange: decide how to handle it.
 
 ## Decided (2026-12-07)
 
@@ -68,4 +68,5 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 
 - Use of the bottom strip (free since the dots moved to the side): incidents only, or more rows?
 - Ship photos: is there a free, licensed source?
-- Official TMB line colours.
+- L9 badge orange vs `signal` orange: keep the official colour (information) or adjust?
+- Metro service alerts: TMB documents no alerts API. Find another source or drop the incident strip.

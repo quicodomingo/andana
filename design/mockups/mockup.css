@@ -32,12 +32,16 @@
   --stroke-min: 2px;
   --stroke-needle: 4px;
 
-  /* metro line colours: APPROXIMATE, verify against TMB's official palette */
-  --tmb-l1: #D6222A;
-  --tmb-l2: #8E3B95;
-  --tmb-l3: #2E9B45;
-  --tmb-l4: #F7B500;
-  --tmb-l5: #0068B4;
+  /* metro line colours: official, from TMB API transit/linies/metro (COLOR_LINIA), 2026-12-07 */
+  --tmb-l1: #CE1126;
+  --tmb-l2: #93248F;
+  --tmb-l3: #1EB53A;
+  --tmb-l4: #F7A30E;
+  --tmb-l5: #005A97;
+  --tmb-l9: #FB712B;
+  --tmb-l10: #00A6D6;
+  --tmb-l11: #89B94C;
+  --tmb-fm: #004C38;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -99,6 +103,10 @@ body.embed { background: var(--surface); overflow: hidden; }
 .badge.l3 { background: var(--tmb-l3); }
 .badge.l4 { background: var(--tmb-l4); color: #111111; }
 .badge.l5 { background: var(--tmb-l5); }
+.badge.l9 { background: var(--tmb-l9); }
+.badge.l10 { background: var(--tmb-l10); }
+.badge.l11 { background: var(--tmb-l11); }
+.badge.fm { background: var(--tmb-fm); }
 
 /* navigation indicator (bottom strip) */
 .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; }
