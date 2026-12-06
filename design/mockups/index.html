@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>andana · Widget mockups</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* page around the mockups: theme Paper */
+  body { background: #EDECE8; color: #111111; font: 400 17px/1.5 "Hanken Grotesk", system-ui, sans-serif; padding: 72px; }
+  h1 { font-size: 52px; line-height: 1.05; font-weight: 500; letter-spacing: -0.025em; }
+  h2 { font-size: 22px; line-height: 28px; font-weight: 600; margin: 56px 0 8px; }
+  p { color: #4A4A47; max-width: 720px; }
+  .label { font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: 0.08em; color: #4A4A47; text-transform: uppercase; margin-bottom: 12px; }
+  .controls { display: flex; gap: 32px; margin-top: 32px; font-weight: 500; }
+  .controls .group { display: flex; gap: 6px; align-items: center; }
+  .controls .group span { margin-right: 6px; color: #4A4A47; }
+  .controls button { font: inherit; padding: 6px 16px; border-radius: 999px; border: 2px solid #111111; background: transparent; color: #111111; cursor: pointer; }
+  .controls button.on { background: #111111; color: #EDECE8; }
+
+  .device { margin-top: 24px; position: relative; width: 1024px; height: 600px; background: #1C1C1B; outline: 24px solid #111111; border-radius: 2px; }
+  .device iframe { position: absolute; inset: 0; width: 1024px; height: 600px; border: 0; visibility: hidden; pointer-events: none; }
+  .device iframe.on { visibility: visible; }
+  .device .nav { z-index: 2; }
+  .hint { margin-top: 40px; font-size: 15px; color: #4A4A47; }
+  kbd { font: 500 13px "Hanken Grotesk", sans-serif; border: 2px solid #C9C8C3; border-radius: 4px; padding: 1px 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 512px); gap: 40px 48px; margin-top: 24px; }
+  .cell a { color: inherit; text-decoration: none; }
+  .thumb { width: 512px; height: 300px; overflow: hidden; background: #1C1C1B; }
+  .thumb iframe { width: 1024px; height: 600px; border: 0; transform: scale(0.5); transform-origin: 0 0; pointer-events: none; }
+  .cell .name { margin-top: 10px; font-weight: 600; }
+  .cell .note { font-size: 15px; color: #4A4A47; }
+</style>
+</head>
+<body>
+  <div class="label">andana · Phase 1</div>
+  <h1>Widget mockups</h1>
+  <p>Every screen at 1024 × 600, the size of the real display. They use only the device rules from the design system: Hanken Grotesk 500, three sizes, orange once per screen. Data is demo data from Barcelona.</p>
+
+  <div class="controls">
+    <div class="group" id="lang"><span>Language</span>
+      <button data-v="ca">ca</button><button data-v="es">es</button><button data-v="en">en</button></div>
+    <div class="group" id="nav"><span>Indicator</span>
+      <button data-v="scale">scale</button><button data-v="dots">dots</button><button data-v="none">none</button></div>
+  </div>
+
+  <h2>Try it like the device</h2>
+  <p>Turn the knob with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel over the screen. Long press: <kbd>Q</kbd> opens quick settings, press again to go back. Widgets swap in one frame; only the indicator moves.</p>
+  <div class="device" id="device"></div>
+
+  <h2>All screens</h2>
+  <div class="grid" id="grid"></div>
+
+<script src="mockup.js"></script>
+<script>
+  var WIDGETS = [
+    { file: '01-metro.html', name: 'Metro and bus', note: 'Next departure big, in orange when you must leave now. Two more below.' },
+    { file: '02-planes.html', name: 'Planes overhead', note: 'Closest plane: altitude, flight, route. Mini map with the coast.' },
+    { file: '03-ships.html', name: 'Ships', note: 'Next arrival at the port big, then the next three.' },
+    { file: '04-my-day.html', name: 'My day', note: 'Today as a list. The next event turns orange 5 minutes before.' },
+    { file: '05-clock-weather.html', name: 'Clock and weather', note: 'Idle screen: time, date, now, next three hours.' }
+  ];
+  var SETTINGS = { file: '06-quick-settings.html', name: 'Quick settings', note: 'Long press. Orange bar marks the selected row. QR opens the settings site.' };
+
+  var params = new URLSearchParams(location.search);
+  var state = {
+    lang: ['ca', 'es', 'en'].indexOf(params.get('lang')) >= 0 ? params.get('lang') : 'ca',
+    nav: ['scale', 'dots', 'none'].indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'scale',
+    index: 0,
+    settings: false
+  };
+
+  var device = document.getElementById('device'), grid = document.getElementById('grid');
+  var frames = [], navApi = null, navEl = null;
+
+  function src(file, nav) { return file + '?embed&lang=' + state.lang + '&nav=' + nav; }
+
+  function build() {
+    // device: all screens preloaded, indicator drawn on top so it can animate
+    device.innerHTML = '';
+    frames = WIDGETS.concat([SETTINGS]).map(function (w) {
+      var f = document.createElement('iframe');
+      f.src = src(w.file, 'none');
+      f.title = w.name;
+      device.appendChild(f);
+      return f;
+    });
+    navEl = document.createElement('div');
+    device.appendChild(navEl);
+    navApi = Andana.renderNav(navEl, state.nav, WIDGETS.length, state.index);
+    show();
+
+    // grid
+    grid.innerHTML = '';
+    WIDGETS.concat([SETTINGS]).forEach(function (w) {
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.innerHTML = '<a href="' + w.file + '?lang=' + state.lang + '&nav=' + state.nav + '">' +
+        '<div class="thumb"><iframe tabindex="-1" src="' + src(w.file, state.nav) + '"></iframe></div>' +
+        '<div class="name">' + w.name + '</div></a><div class="note">' + w.note + '</div>';
+      grid.appendChild(cell);
+    });
+
+    document.querySelectorAll('.controls button').forEach(function (b) {
+      var group = b.parentNode.id;
+      b.classList.toggle('on', state[group] === b.getAttribute('data-v'));
+    });
+    history.replaceState(null, '', '?lang=' + state.lang + '&nav=' + state.nav);
+  }
+
+  function show() {
+    frames.forEach(function (f, i) {
+      var visible = state.settings ? i === WIDGETS.length : i === state.index;
+      f.classList.toggle('on', visible);
+    });
+    navEl.style.visibility = state.settings ? 'hidden' : 'visible';
+  }
+
+  function turn(delta) {
+    if (state.settings) return;
+    var next = Math.max(0, Math.min(WIDGETS.length - 1, state.index + delta));
+    if (next === state.index) return;
+    state.index = next;
+    show();                    // swap in one frame...
+    navApi.set(state.index, true); // ...then the indicator moves
+  }
+
+  document.querySelectorAll('.controls button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state[b.parentNode.id] = b.getAttribute('data-v');
+      build();
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); }
+    if (e.key === 'q' || e.key === 'Q') { state.settings = !state.settings; show(); }
+  });
+  var wheelLock = 0;
+  device.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var now = Date.now();
+    if (now - wheelLock < 250) return;
+    wheelLock = now;
+    turn(e.deltaY > 0 || e.deltaX > 0 ? 1 : -1);
+  }, { passive: false });
+
+  build();
+</script>
+</body>
+</html>

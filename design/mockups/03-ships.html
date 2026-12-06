@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Ships</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .hero { position: absolute; left: 0; top: 46px; }
+  .what { position: absolute; left: 0; top: 198px; width: 440px; }
+  .list { position: absolute; left: 480px; right: 0; top: 46px; }
+  .list .item { padding: 12px 0; }
+  .list .heading { margin-bottom: 4px; }
+</style>
+<script>
+  window.PAGE = { index: 2, count: 5 };
+  window.STRINGS = {
+    ca: { label: 'Port de Barcelona · 12 vaixells', what: 'Ferri de Palma', where: 'Arriba al Moll de Ponent', next: 'Després',
+          a: 'Creuer · Marsella', b: 'Ferri · Maó', c: 'Ferri · Gènova' },
+    es: { label: 'Puerto de Barcelona · 12 barcos', what: 'Ferry de Palma', where: 'Llega al Muelle de Poniente', next: 'Después',
+          a: 'Crucero · Marsella', b: 'Ferry · Mahón', c: 'Ferry · Génova' },
+    en: { label: 'Port of Barcelona · 12 ships', what: 'Ferry from Palma', where: 'Arrives at Moll de Ponent', next: 'Next',
+          a: 'Cruise · Marseille', b: 'Ferry · Maó', c: 'Ferry · Genoa' }
+  };
+</script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Port de Barcelona · 12 vaixells</div>
+
+    <div class="hero t-l">16:30</div>
+    <div class="what">
+      <div class="t-m" data-t="what">Ferri de Palma</div>
+      <div class="t-s muted" data-t="where">Arriba al Moll de Ponent</div>
+    </div>
+
+    <div class="list">
+      <div class="t-s muted heading" data-t="next">Després</div>
+      <div class="item divider"><div class="t-m">18:00</div><div class="t-s muted" data-t="a">Creuer · Marsella</div></div>
+      <div class="item divider"><div class="t-m">22:15</div><div class="t-s muted" data-t="b">Ferri · Maó</div></div>
+      <div class="item divider"><div class="t-m">23:30</div><div class="t-s muted" data-t="c">Ferri · Gènova</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

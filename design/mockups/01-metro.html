@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Metro</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .hero { position: absolute; left: 0; top: 46px; display: flex; align-items: flex-end; gap: 16px; }
+  .hero .unit { margin-bottom: 14px; }
+  .dest { position: absolute; left: 380px; top: 78px; }
+  .dest .platform { margin-top: 8px; }
+  .list { position: absolute; left: 0; right: 0; top: 232px; }
+  .list .row { height: 72px; }
+</style>
+<script>
+  window.PAGE = { index: 0, count: 5 };
+  window.STRINGS = {
+    ca: { label: 'Metro · Paral·lel', platform: 'Andana 1 · surt ara', next: 'Després' },
+    es: { label: 'Metro · Paral·lel', platform: 'Andén 1 · sale ahora', next: 'Después' },
+    en: { label: 'Metro · Paral·lel', platform: 'Platform 1 · leaving now', next: 'Next' }
+  };
+</script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Metro · Paral·lel</div>
+
+    <!-- act now: the one orange element -->
+    <div class="hero">
+      <span class="t-l signal">02</span>
+      <span class="t-m unit">min</span>
+    </div>
+    <div class="dest">
+      <div class="row"><span class="badge l3">L3</span><span class="t-m">Trinitat Nova</span></div>
+      <div class="t-s muted platform" data-t="platform">Andana 1 · surt ara</div>
+    </div>
+
+    <div class="list">
+      <div class="row divider">
+        <span class="badge l3">L3</span><span class="t-m">Zona Universitària</span><span class="spacer"></span><span class="t-m">04 min</span>
+      </div>
+      <div class="row divider">
+        <span class="badge l2">L2</span><span class="t-m">Badalona Pompeu Fabra</span><span class="spacer"></span><span class="t-m">07 min</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

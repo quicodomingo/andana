@@ -1,0 +1,133 @@
+/* andana widget mockups: shared styles.
+   Values come from the andana design system (tokens.json, theme Screen).
+   Device rules: one weight (500), three sizes (24 / 40 / 160 px), lines 2 px+, no gradients, shadows or blur. */
+
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap");
+
+:root {
+  /* colour, theme Screen */
+  --surface: #1C1C1B;
+  --surface-deep: #111111;
+  --text: #EDECE8;
+  --text-muted: #A3A39F;
+  --mark: #8E8D89;
+  --line: #3A3A38;
+  --signal: #F26A2E;
+
+  /* layout */
+  --screen-margin: 112px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-6: 48px;
+  --space-9: 72px;
+
+  /* scale */
+  --tick-step: 20px;
+  --tick-short: 16px;
+  --tick-mid: 28px;
+  --tick-long: 48px;
+  --needle-height: 64px;
+  --scale-baseline: 48px;
+  --stroke-min: 2px;
+  --stroke-needle: 4px;
+
+  /* metro line colours: APPROXIMATE, verify against TMB's official palette */
+  --tmb-l1: #D6222A;
+  --tmb-l2: #8E3B95;
+  --tmb-l3: #2E9B45;
+  --tmb-l4: #F7B500;
+  --tmb-l5: #0068B4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: #0A0A0A; font-family: "Hanken Grotesk", system-ui, sans-serif; }
+body.embed { background: var(--surface); overflow: hidden; }
+
+/* the 1024 x 600 screen */
+.screen {
+  position: relative;
+  width: 1024px;
+  height: 600px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* content area: between the side margins, above the navigation strip (bottom 120 px) */
+.content {
+  position: absolute;
+  left: var(--screen-margin);
+  right: var(--screen-margin);
+  top: var(--space-9);
+  bottom: 120px;
+}
+
+/* the only three sizes allowed on the device */
+.t-s { font-size: 24px; line-height: 30px; }
+.t-m { font-size: 40px; line-height: 48px; }
+.t-l { font-size: 160px; line-height: 144px; letter-spacing: -0.03em; }
+
+.muted { color: var(--text-muted); }
+.signal { color: var(--signal); }
+
+.label { font-size: 24px; line-height: 30px; color: var(--text-muted); }
+
+.row { display: flex; align-items: center; gap: var(--space-2); white-space: nowrap; }
+.spacer { flex: 1; }
+.divider { border-top: var(--stroke-min) solid var(--line); }
+
+/* metro line badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 56px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 24px;
+  line-height: 30px;
+  color: #FFFFFF;
+}
+.badge.l1 { background: var(--tmb-l1); }
+.badge.l2 { background: var(--tmb-l2); }
+.badge.l3 { background: var(--tmb-l3); }
+.badge.l4 { background: var(--tmb-l4); color: #111111; }
+.badge.l5 { background: var(--tmb-l5); }
+
+/* navigation indicator (bottom strip) */
+.nav { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; }
+.nav .tick { position: absolute; bottom: var(--scale-baseline); width: var(--stroke-min); background: var(--mark); }
+.nav .tick.short { height: var(--tick-short); }
+.nav .tick.mid { height: var(--tick-mid); }
+.nav .tick.long { height: var(--tick-long); }
+.nav .needle {
+  position: absolute;
+  bottom: calc(var(--scale-baseline) - 8px);
+  width: var(--stroke-needle);
+  height: var(--needle-height);
+  background: var(--signal);
+}
+.nav .dots { position: absolute; left: 0; right: 0; bottom: 52px; display: flex; justify-content: center; gap: 20px; }
+.nav .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+.nav .dot.on { background: var(--text); }
+
+/* toolbar shown under a mockup opened on its own (not part of the device) */
+.toolbar {
+  width: 1024px;
+  padding: 16px 0;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font: 500 15px/1.4 "Hanken Grotesk", system-ui, sans-serif;
+  color: #A3A39F;
+}
+.toolbar a { color: #EDECE8; text-decoration: none; padding: 4px 8px; border-radius: 999px; }
+.toolbar a.on { background: #EDECE8; color: #111111; }
+.toolbar .group { display: flex; gap: 4px; align-items: center; }
+.toolbar .group span { margin-right: 6px; }

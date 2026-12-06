@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Quick settings</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  .list { position: absolute; left: 0; width: 520px; top: 62px; }
+  .list .row { height: 72px; position: relative; }
+  /* selected row: a needle-like orange bar in the left margin */
+  .list .row.sel::before { content: ""; position: absolute; left: -32px; top: 12px; width: 4px; height: 48px; background: var(--signal); }
+  .qr { position: absolute; right: 0; top: 62px; width: 240px; }
+  .qr .code { width: 240px; height: 240px; background: var(--text); padding: 16px; }
+  .qr .code svg { display: block; width: 100%; height: 100%; }
+  .qr .t-s { margin-top: 12px; }
+</style>
+<script>
+  /* quick settings is an overlay (long press), not a widget: no navigation indicator */
+  window.PAGE = { index: 0, count: 5, nav: false };
+  window.STRINGS = {
+    ca: { label: 'Ajustos ràpids', b: 'Brillantor', n: 'Mode nit', nv: '22:00 · 07:00', l: 'Idioma', lv: 'Català', a: 'Quant a', av: 'v0.1.0', scan: "Escaneja per obrir els ajustos" },
+    es: { label: 'Ajustes rápidos', b: 'Brillo', n: 'Modo noche', nv: '22:00 · 07:00', l: 'Idioma', lv: 'Español', a: 'Acerca de', av: 'v0.1.0', scan: 'Escanea para abrir los ajustes' },
+    en: { label: 'Quick settings', b: 'Brightness', n: 'Night mode', nv: '22:00 · 07:00', l: 'Language', lv: 'English', a: 'About', av: 'v0.1.0', scan: 'Scan to open settings' }
+  };
+</script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Ajustos ràpids</div>
+
+    <div class="list">
+      <div class="row sel"><span class="t-m" data-t="b">Brillantor</span><span class="spacer"></span><span class="t-m muted">70 %</span></div>
+      <div class="row divider"><span class="t-m" data-t="n">Mode nit</span><span class="spacer"></span><span class="t-m muted" data-t="nv">22:00 · 07:00</span></div>
+      <div class="row divider"><span class="t-m" data-t="l">Idioma</span><span class="spacer"></span><span class="t-m muted" data-t="lv">Català</span></div>
+      <div class="row divider"><span class="t-m" data-t="a">Quant a</span><span class="spacer"></span><span class="t-m muted" data-t="av">v0.1.0</span></div>
+    </div>
+
+    <div class="qr">
+      <!-- PLACEHOLDER pattern, not a scannable QR code. The device will generate a real one. -->
+      <div class="code"><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg></div>
+      <div class="t-s">andana.local</div>
+      <div class="t-s muted">192.168.1.42</div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var svg = document.getElementById('qr'), n = 25, out = '', seed = 7;
+    function rnd() { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+    function finder(x, y) {
+      return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#111"/>' +
+             '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#EDECE8"/>' +
+             '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#111"/>';
+    }
+    function inFinder(x, y) { return (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++)
+      if (!inFinder(x, y) && rnd() > 0.5) out += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#111"/>';
+    svg.innerHTML = out + finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7);
+  })();
+</script>
+</body>
+</html>
