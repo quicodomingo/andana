@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Secrets (use *.example files instead)
+secrets.*
+!secrets.example
+!*.example
+.env
+.env.*
+
+# ESP-IDF
+firmware/**/build/
+firmware/**/managed_components/
+firmware/**/sdkconfig
+firmware/**/sdkconfig.old
+firmware/**/dependencies.lock
+
+# Node / Astro
+node_modules/
+site/dist/
+site/.astro/
+
+# Python (build123d)
+__pycache__/
+.venv/
+*.pyc
+
+# Editors
+.vscode/
+.idea/
+
+# Flash backups (large, device specific)
+*.bin.backup
+backups/

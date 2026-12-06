@@ -1,0 +1,31 @@
+# Decisions log
+
+Short log of decisions and why. Newest first. Format: date, decision, reason.
+
+## 2026-12-07
+
+- **Navigation indicator not decided.** The scale and needle from the design system is a proposal, not adopted. Supersedes the "navigation" line below.
+- **One monorepo: github.com/quicodomingo/andana** with `firmware`, `widgets`, `hardware`, `design`, `site`, `tools`, `docs`. Firmware, widget format, simulator and site change together; one place for issues, releases and AI agents. Widget gallery may move to its own repo later if community PRs grow.
+- **Licence files:** MIT at the root; CC BY-SA 4.0 in `hardware/`, `design/`, `docs/`.
+- **Design system v1 adopted** (https://claude.ai/artifact/9cCv6t8gcb97i3jqVb9XxZ). It is the source of truth for brand, tokens, type and motion.
+- **Name written lowercase: andana.** From the brand book.
+- **Typeface: Hanken Grotesk (SIL OFL).** Device: one weight (500), three bitmap sizes (24, 40, 160 px).
+- **Knob filament: Prusament Prusa Orange.** Buyable anywhere; `signal` tuned to a printed swatch.
+- **Navigation: horizontal scale with an orange needle; content swaps in one frame, only the needle moves.** Replaces the earlier vertical slide idea. Keeps the side knob as a radio tuning knob, and per frame only a small strip is redrawn, which solves most of the performance risk.
+- **Website hosted on GitHub Pages.** The code lives on GitHub; free HTTPS for the web flasher.
+
+## 2026-12-06
+
+- **Name: Andana.** Catalan for a railway platform; fits a device built around departures.
+- **Knob on the right side, not on top.** Easier to understand, and its movement maps naturally to the screen. Consequence: the main on-screen movement is vertical (like a mouse wheel).
+- **Case front with a chin** (thicker bottom border), as in `docs/mockup.png`.
+- **No software rotation: mount the board rotated 180° in the case.** Avoids rotating every frame. To be confirmed on the real hardware (Phase 2); fallback is PPA rotation.
+- **UI languages: Catalan, Spanish and English from the start.** Affects font glyphs, widget format, settings site and website.
+- **Fonts as pre-converted bitmaps at fixed sizes.** Performance. So the design system uses only 2 or 3 sizes and 1 or 2 weights.
+- **Website: Astro, on GitHub Pages or Netlify, at `andana.quicodomingo.com`.** Static, cheap, HTTPS for the web flasher. Host still to choose.
+- **Licences: MIT for code, CC BY-SA for case files and docs.**
+- **Widgets are designed for AI authoring.** Core product idea: people extend Andana without coding. Declarative JSON, schema, validator, browser simulator, AI kit.
+- **Widget install via gallery button + knob confirmation on the device.** No server needed, and a physical press keeps installs safe.
+- **Setup: web flasher with Improv Wi-Fi, captive portal with QR codes as fallback, automatic C6 firmware update.** Users never touch the C6 problem.
+- **Pre-built units may be sold later.** Not v1.
+- **Case printed at the university** after measuring the real board.
