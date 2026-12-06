@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Alarm (set)</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Press the knob on the clock widget to get here. Turn changes the field being edited,
+     press moves to the next field. The field being edited is underlined in orange. */
+  .hero { position: absolute; left: 0; top: 40px; display: flex; align-items: baseline; }
+  .editing { position: relative; }
+  /* underline sits 8 px under the baseline and starts at the visible edge of the digit */
+  .editing::after { content: ""; position: absolute; left: 8px; right: 4px; bottom: 4px; height: 4px; background: var(--signal); }
+  .list { position: absolute; left: 476px; right: 0; top: 34px; }
+  .list .row { height: 72px; }
+  .help { position: absolute; left: 0; top: 193px; }
+</style>
+<script>
+  window.PAGE = { index: 0, count: 5, nav: false };
+  window.STRINGS = {
+    ca: { label: 'Alarma', rep: 'Repetir', repv: 'Dl–Dv', snooze: 'Posposar', snoozev: '10 min', on: 'Activa', onv: 'Sí', help: 'Gira per canviar · Prem per continuar' },
+    es: { label: 'Alarma', rep: 'Repetir', repv: 'Lu–Vi', snooze: 'Posponer', snoozev: '10 min', on: 'Activa', onv: 'Sí', help: 'Gira para cambiar · Pulsa para seguir' },
+    en: { label: 'Alarm', rep: 'Repeat', repv: 'Mon–Fri', snooze: 'Snooze', snoozev: '10 min', on: 'On', onv: 'Yes', help: 'Turn to change · Press to continue' }
+  };
+</script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Alarma</div>
+    <div class="hero t-l"><span class="editing">07</span><span>:</span><span>00</span></div>
+    <div class="help t-s muted" data-t="help">Gira per canviar · Prem per continuar</div>
+
+    <div class="list">
+      <div class="row"><span class="t-m" data-t="rep">Repetir</span><span class="spacer"></span><span class="t-m muted" data-t="repv">Dl–Dv</span></div>
+      <div class="row divider"><span class="t-m" data-t="snooze">Posposar</span><span class="spacer"></span><span class="t-m muted" data-t="snoozev">10 min</span></div>
+      <div class="row divider"><span class="t-m" data-t="on">Activa</span><span class="spacer"></span><span class="t-m muted" data-t="onv">Sí</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

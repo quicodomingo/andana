@@ -78,7 +78,7 @@ The case is printed at Quico's university once the board is measured.
 
 ## 4. Interaction model
 
-The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **Position indicator: a vertical column of dots in the right margin, on the knob side**, matching the knob's up and down movement. Current widget dot in `text`, others in `line`. Turning "down" means next; to be confirmed with the real knob.
+The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **Position indicator: a vertical column of dots in the right margin, on the knob side**, matching the knob's up and down movement. Current widget dot in `signal` orange (it sits next to the orange knob and is the screen's one constant orange touch), others in `line`. Turning "down" means next; to be confirmed with the real knob.
 
 | Gesture | Action |
 |---|---|
@@ -90,6 +90,7 @@ The knob is on the **right side** of the case, like a radio tuning knob. Turning
 - **Rotation:** widgets can auto-rotate on a timer (configurable per widget) or stay put. Turning the knob pauses auto-rotation for a while.
 - **Knob LEDs:** a soft glow used sparingly (e.g. pulse when a train is about to leave). Off by default.
 - **Night mode:** dim or off on a schedule.
+- **Alarm clock:** part of the clock widget. The next alarm shows muted under the date. Press the knob on the clock to set it (turn changes the field, press moves to the next: hour, minute, repeat, snooze, on/off). Several alarms, days and sounds are managed on the settings site. When it rings: the screen wakes (backlight ramps up over the minute before), the time shows in orange, knob LEDs pulse, sound plays through the included speaker. Press stops it, turn snoozes (10 min by default). Rings even in night mode.
 - **Physical confirmation:** sensitive actions started from a phone (installing a widget, factory reset) are confirmed by pressing the knob on the device.
 
 ---
@@ -182,7 +183,7 @@ Verify every endpoint, licence and rate limit before implementing. Users bring t
 
 | Widget | Source (to verify) | Notes |
 |---|---|---|
-| **Clock and weather** | Weather API (e.g. Open-Meteo) | **First widget** and idle screen. Weather pictogram set (draft in `design/mockups/pictograms.js`) |
+| **Clock and weather** | Weather API (e.g. Open-Meteo) | **First widget** and idle screen. Weather pictogram set (draft in `design/mockups/pictograms.js`). Includes the **alarm clock** (see section 4) |
 | **Metro and bus** | TMB API (free developer key; real-time metro "iMetro" and bus "iBus"). Docs need login: register and verify endpoints, delay fields and whether service alerts exist | The user sets their stop in settings; add the widget twice for two stops. Next departures, line colour badges, delays as a muted note, incidents in the bottom strip (if the API gives them) |
 | **Planes overhead** | ADS-B feeds (e.g. adsb.lol, OpenSky) | Aircraft near a location: airline, route, altitude; mini map |
 | **Ships** | **Port de Barcelona open data** (no key, CC BY-SA 4.0, hourly): datasets "Arrivals and departures scheduled for today" (incl. ferries) and "Arrivals planned for the next 7 days". Fields: ship name, IMO, type, flag, operator (`NAVIERA`), consignee, origin and destination port, ETA, ETD, terminal, berth, length, beam, draught. No cargo, no photos, no live position | Arrivals and departures: next movement big, then the next three. Credit "Data: Port de Barcelona" in the About screen and website (licence). aisstream.io was dropped: it shuts down on 2026-12-31 |
@@ -237,7 +238,7 @@ The flat Rams style is cheap to draw. The known risks:
 - **Vertical rhythm:** gaps are measured from a line's baseline to the cap top of the next line: 32 px around the big number. In the 144 px line box of `device-l`, the digits' ink sits 16 px from the top and bottom.
 - **Colour:** neutral UI; `signal` orange (`#F26A2E` on screen) **once per view**: the needle or the one number to act on. Metro line badges use official TMB colours.
 - **Strokes:** 2 px minimum, square ends. No gradients, shadows, blur or transparency.
-- **Navigation indicator:** vertical dots in the right margin (knob side), 12 px, 20 px apart, centred vertically. Replaces the scale proposed in the design system.
+- **Navigation indicator:** vertical dots in the right margin (knob side), 12 px, 20 px apart, centred vertically; the current one in `signal` orange. Replaces the scale and needle proposed in the design system (the dot takes the needle's role as the constant orange).
 - **Motion:** content swaps in one frame; only small elements (such as an indicator) animate. Boot sequence about 5 s (see the Boot component).
 - **Languages:** every string in ca, es, en.
 - **Tokens:** exported to `/design/tokens.json` when we start the mockups, shared by the device, the simulator and the website.
@@ -331,6 +332,7 @@ Four tracks run in parallel. Phase numbers below are the order inside each track
 - Back up factory flash. Update C6 firmware (and check that it can be automated). Run BSP demo.
 - **Test physical rotation** (board mounted 180°), touch, Wi-Fi with internet (DNS works).
 - **Run the LVGL benchmark, the boot sequence and a widget swap test** (5.6).
+- Test the included speaker (alarm sound, volume at night).
 - Connect encoder; confirm I2C at 0x40, rotation and press events, direction mapping on the side; resolve 3.3V/5V.
 - Measure board and encoder for CAD; photograph connector positions.
 - **Done when:** a test app shows a value that changes with the knob, over Wi-Fi with internet working, with measured fps. Results in `/docs/hardware.md`.

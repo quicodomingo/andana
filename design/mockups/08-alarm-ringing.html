@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>andana · Alarm (ringing)</title>
+<link rel="stylesheet" href="mockup.css">
+<style>
+  /* Takes over the screen when the alarm rings. Backlight ramps up over the minute before.
+     The time is the act-now number, so it is orange. Knob LEDs pulse orange. */
+  .hero { position: absolute; left: 0; top: 40px; }
+  .today { position: absolute; left: 476px; right: 0; top: 46px; }
+  .today .now { display: flex; align-items: center; gap: 24px; }
+  .today .now [data-picto] { margin-left: -10px; }
+  .today .ev { margin-top: 24px; padding-top: 16px; border-top: 2px solid var(--line); }
+  .help { position: absolute; left: 112px; right: 112px; bottom: 40px; height: 64px; padding-top: 16px; border-top: 2px solid var(--line); }
+</style>
+<script>
+  window.PAGE = { index: 0, count: 5, nav: false };
+  window.STRINGS = {
+    ca: { label: 'Alarma · Bon dia', first: 'Primer', ev: 'Reunió d\'equip', range: 'Màx 17° · Mín 9°', help: 'Prem per aturar · Gira per posposar 10 min' },
+    es: { label: 'Alarma · Buenos días', first: 'Primero', ev: 'Reunión de equipo', range: 'Máx 17° · Mín 9°', help: 'Pulsa para parar · Gira para posponer 10 min' },
+    en: { label: 'Alarm · Good morning', first: 'First', ev: 'Team meeting', range: 'High 17° · Low 9°', help: 'Press to stop · Turn to snooze 10 min' }
+  };
+</script>
+<script src="pictograms.js"></script>
+<script src="mockup.js"></script>
+</head>
+<body>
+<div class="screen">
+  <div class="content">
+    <div class="label" data-t="label">Alarma · Bon dia</div>
+    <div class="hero t-l signal">07:00</div>
+
+    <div class="today">
+      <div class="now"><span data-picto="partly-cloudy" data-size="96"></span><span class="t-m">11°</span></div>
+      <div class="t-s muted" data-t="range">Màx 17° · Mín 9°</div>
+      <div class="ev"><div class="t-s muted" data-t="first">Primer</div><div class="row"><span class="t-m">10:00</span><span class="t-s" data-t="ev">Reunió d'equip</span></div></div>
+    </div>
+  </div>
+  <div class="help t-s muted" data-t="help">Prem per aturar · Gira per posposar 10 min</div>
+</div>
+</body>
+</html>

@@ -4,6 +4,8 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **The current widget's dot is orange.** Every screen keeps one constant orange touch, next to the orange knob, taking the role the needle had in the design system. Content still only turns orange to say "act now".
+- **Alarm clock lives in the clock widget**, not in quick settings: quick settings are for the device, the alarm belongs to time. Press on the clock to set it; full alarm management on the settings site. Ringing screen: time in orange, press to stop, turn to snooze.
 - **Screen grid: 12 columns, two-column screens split 7 + 5 at 476 px, right column hangs from the big number's cap top.** Removes the ad hoc column positions (380, 500, 520 px) found in the review.
 - **Big numbers align by their visible edge (optical alignment), and spacing is measured baseline to cap top.** The "1" at 160 px has 17 px of empty space on its left, which made times look indented. Measured, not guessed.
 - **No modified font needed for tabular digits.** Hanken Grotesk digits are tabular by default (measured).

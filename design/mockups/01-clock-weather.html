@@ -7,6 +7,8 @@
 <style>
   .hero { position: absolute; left: 0; top: 40px; }
   .date { position: absolute; left: 0; top: 190px; }
+  /* next alarm: muted, under the date (baseline to cap top 32 px) */
+  .alarm { position: absolute; left: 0; top: 253px; }
   .weather { position: absolute; left: 476px; right: 0; top: 46px; }
   .weather .now { display: flex; align-items: center; gap: 24px; white-space: nowrap; }
   /* optical alignment: the sun's rays start 10 px inside its 96 px box */
@@ -18,8 +20,8 @@
 <script>
   window.PAGE = { index: 0, count: 5 };
   window.STRINGS = {
-    ca: { date: 'Dimarts 8 de desembre', city: 'Barcelona', now: 'Sol', range: 'Màx 17° · Mín 9°' },
-    es: { date: 'Martes 8 de diciembre', city: 'Barcelona', now: 'Sol', range: 'Máx 17° · Mín 9°' },
+    ca: { date: 'Dimarts 8 de desembre', city: 'Barcelona', now: 'Sol', range: 'Màx 17° · Mín 9°', alarm: 'Alarma 07:00 · Feiners' },
+    es: { date: 'Martes 8 de diciembre', city: 'Barcelona', now: 'Sol', range: 'Máx 17° · Mín 9°', alarm: 'Alarma 07:00 · Laborables' },
     en: { date: 'Tuesday 8 December', city: 'Barcelona', now: 'Sunny', range: 'High 17° · Low 9°' }
   };
 </script>
@@ -32,6 +34,7 @@
     <div class="label" data-t="city">Barcelona</div>
     <div class="hero t-l">16:30</div>
     <div class="date t-m" data-t="date">Dimarts 8 de desembre</div>
+    <div class="alarm t-s muted" data-t="alarm">Alarma 07:00 · Feiners</div>
 
     <div class="weather">
       <div class="now">

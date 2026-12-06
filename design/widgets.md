@@ -19,7 +19,8 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 
 | Widget | Question | Big thing | Rows | Orange when | Press (enter) |
 |---|---|---|---|---|---|
-| Clock and weather (first, idle) | What time is it, what is it like outside? | Time | Now (pictogram 96 px) + next 3 hours (40 px) | Never (maybe rain soon) | Week forecast |
+| Clock and weather (first, idle) | What time is it, what is it like outside? | Time | Now (pictogram 96 px) + next 3 hours (40 px); next alarm, muted | When the alarm rings (time in orange) | Set the alarm |
+| Alarm (inside clock) | When do I wake up? | Alarm time; the field being edited is underlined in orange | Repeat, snooze, on/off | Ringing | Next field; turn changes value |
 | Metro and bus | When is my next train? | Minutes to next departure | 2 more departures; delays as muted "+3 min"; incident in the bottom strip | Leave now (under 2 to 3 min, configurable) | Other direction / lines at the stop |
 | Planes overhead | What is that plane? | Altitude of the closest plane | 2 other planes + mini map | Never | Bigger map |
 | Ships | What is arriving or leaving the port? | Time of next movement | Next 3 arrivals and departures; ship, type, operator, port, terminal | Never | Full list for today |

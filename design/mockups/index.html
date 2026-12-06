@@ -48,7 +48,7 @@
   </div>
 
   <h2>Try it like the device</h2>
-  <p>Turn the knob with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel over the screen. Long press: <kbd>Q</kbd> opens quick settings, press again to go back. Widgets swap in one frame; only the indicator moves.</p>
+  <p>Turn the knob with <kbd>←</kbd> <kbd>→</kbd> or the mouse wheel over the screen. Press: <kbd>Enter</kbd> (on the clock it opens the alarm). Long press: <kbd>Q</kbd> quick settings. <kbd>A</kbd> shows the alarm ringing. Widgets swap in one frame; only the indicator moves.</p>
   <div class="device" id="device"></div>
 
   <h2>Weather pictograms (draft)</h2>
@@ -68,14 +68,19 @@
     { file: '04-ships.html', name: 'Ships', note: 'Next arrival or departure big, with ship, type, operator, port and terminal. Port of Barcelona open data.' },
     { file: '05-my-day.html', name: 'My day', note: 'Today as a list. The next event turns orange 5 minutes before.' }
   ];
-  var SETTINGS = { file: '06-quick-settings.html', name: 'Quick settings', note: 'Long press. Orange bar marks the selected row. QR opens the settings site.' };
+  var OVERLAYS = {
+    settings: { file: '06-quick-settings.html', name: 'Quick settings', note: 'Long press, on any widget. Orange bar marks the selected row. QR opens the settings site.' },
+    alarm:    { file: '07-alarm-set.html', name: 'Alarm: set', note: 'Press the knob on the clock. Turn to change, press for the next field. Orange underline marks the field being edited.' },
+    ring:     { file: '08-alarm-ringing.html', name: 'Alarm: ringing', note: 'Takes over the screen. Time in orange, knob LEDs pulse. Press to stop, turn to snooze.' }
+  };
+  var OVERLAY_KEYS = ['settings', 'alarm', 'ring'];
 
   var params = new URLSearchParams(location.search);
   var state = {
     lang: ['ca', 'es', 'en'].indexOf(params.get('lang')) >= 0 ? params.get('lang') : 'ca',
     nav: ['scale', 'dots', 'none'].indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'dots',
     index: 0,
-    settings: false
+    overlay: null
   };
 
   var device = document.getElementById('device'), grid = document.getElementById('grid');
@@ -86,7 +91,7 @@
   function build() {
     // device: all screens preloaded, indicator drawn on top so it can animate
     device.innerHTML = '';
-    frames = WIDGETS.concat([SETTINGS]).map(function (w) {
+    frames = WIDGETS.concat(OVERLAY_KEYS.map(function (k) { return OVERLAYS[k]; })).map(function (w) {
       var f = document.createElement('iframe');
       f.src = src(w.file, 'none');
       f.title = w.name;
@@ -100,7 +105,7 @@
 
     // grid
     grid.innerHTML = '';
-    WIDGETS.concat([SETTINGS]).forEach(function (w) {
+    WIDGETS.concat(OVERLAY_KEYS.map(function (k) { return OVERLAYS[k]; })).forEach(function (w) {
       var cell = document.createElement('div');
       cell.className = 'cell';
       cell.innerHTML = '<a href="' + w.file + '?lang=' + state.lang + '&nav=' + state.nav + '">' +
@@ -118,14 +123,14 @@
 
   function show() {
     frames.forEach(function (f, i) {
-      var visible = state.settings ? i === WIDGETS.length : i === state.index;
+      var visible = state.overlay ? i === WIDGETS.length + OVERLAY_KEYS.indexOf(state.overlay) : i === state.index;
       f.classList.toggle('on', visible);
     });
-    navEl.style.visibility = state.settings ? 'hidden' : 'visible';
+    navEl.style.visibility = state.overlay ? 'hidden' : 'visible';
   }
 
   function turn(delta) {
-    if (state.settings) return;
+    if (state.overlay) return;
     var next = Math.max(0, Math.min(WIDGETS.length - 1, state.index + delta));
     if (next === state.index) return;
     state.index = next;
@@ -142,7 +147,13 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') { turn(1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { turn(-1); e.preventDefault(); }
-    if (e.key === 'q' || e.key === 'Q') { state.settings = !state.settings; show(); }
+    if (e.key === 'q' || e.key === 'Q') { state.overlay = state.overlay === 'settings' ? null : 'settings'; show(); }
+    if (e.key === 'Enter') {                         // press: on the clock it opens the alarm
+      if (state.overlay) state.overlay = null;
+      else if (state.index === 0) state.overlay = 'alarm';
+      show(); e.preventDefault();
+    }
+    if (e.key === 'a' || e.key === 'A') { state.overlay = state.overlay === 'ring' ? null : 'ring'; show(); }
   });
   var wheelLock = 0;
   device.addEventListener('wheel', function (e) {
