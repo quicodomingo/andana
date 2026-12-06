@@ -49,7 +49,7 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 
 ## Open questions for Quico
 
-1. **Navigation indicator:** scale, dots or none? Compare with the switch on the mockups page.
+1. ~~Navigation indicator~~: decided 2026-12-07, vertical dots on the right (knob side). Next: use the freed bottom 120 px.
 2. **Metro:** one stop per widget, or several stops in one (turn when "entered")?
 3. **Planes:** is the mini map worth it, or is text enough? The map is the heaviest thing to draw.
 4. **Ships:** arrivals timetable (as now) or "ships in the port right now"?

@@ -78,7 +78,7 @@ The case is printed at Quico's university once the board is measured.
 
 ## 4. Interaction model
 
-The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **How the screen shows where you are is still open**: the design system proposes a horizontal scale with an orange needle, but this is not decided. Which turn direction means "next" is tested with the real knob.
+The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **Position indicator: a vertical column of dots in the right margin, on the knob side**, matching the knob's up and down movement. Current widget dot in `text`, others in `line`. Turning "down" means next; confirmed with the real knob.
 
 | Gesture | Action |
 |---|---|
@@ -233,7 +233,7 @@ The flat Rams style is cheap to draw. The known risks:
 - **Tabular digits:** bitmap converters ignore OpenType features. If Hanken Grotesk's default digits are proportional, build a renamed copy with tabular digits frozen in (allowed by the OFL).
 - **Colour:** neutral UI; `signal` orange (`#F26A2E` on screen) **once per view**: the needle or the one number to act on. Metro line badges use official TMB colours.
 - **Strokes:** 2 px minimum, square ends. No gradients, shadows, blur or transparency.
-- **Navigation indicator:** open. The design system proposes the scale and needle (41 ticks, one long tick per widget); not decided yet.
+- **Navigation indicator:** vertical dots in the right margin (knob side), 12 px, 20 px apart, centred vertically. Replaces the scale proposed in the design system.
 - **Motion:** content swaps in one frame; only small elements (such as an indicator) animate. Boot sequence about 5 s (see the Boot component).
 - **Languages:** every string in ca, es, en.
 - **Tokens:** exported to `/design/tokens.json` when we start the mockups, shared by the device, the simulator and the website.
@@ -367,7 +367,6 @@ Four tracks run in parallel. Phase numbers below are the order inside each track
 | Decision | Status |
 |---|---|
 | Tabular digits in Hanken Grotesk | Check when generating device fonts; build a renamed copy if needed |
-| Navigation indicator (scale and needle or something else) | Open, with the interface work. If the scale stays: stops for 4, 7, 8, 10 widgets don't land on ticks |
 | Full 1024×600 vs masked 2:1 area | Open, decide with mockups |
 | Widget layout format: our own blocks in JSON vs LVGL's XML format | Open, decide before Phase 5. Default: our own blocks |
 | Light sensor or mmWave presence sensor | After v1 |

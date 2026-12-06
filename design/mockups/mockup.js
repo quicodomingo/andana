@@ -8,7 +8,7 @@
   var LANGS = ['ca', 'es', 'en'];
   var NAVS = ['scale', 'dots', 'none'];
   var lang = LANGS.indexOf(params.get('lang')) >= 0 ? params.get('lang') : 'ca';
-  var nav = NAVS.indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'scale';
+  var nav = NAVS.indexOf(params.get('nav')) >= 0 ? params.get('nav') : 'dots';
   var embed = params.has('embed');
 
   function applyStrings(root) {
@@ -24,7 +24,7 @@
   /* Draws the indicator into `el`. Returns {set(index, animate)}. */
   function renderNav(el, mode, count, index) {
     el.innerHTML = '';
-    el.className = 'nav';
+    el.className = 'nav nav-' + mode;
     if (mode === 'scale') {
       var stops = [];
       for (var i = 0; i < count; i++) stops.push(count > 1 ? Math.round(i * 40 / (count - 1)) : 0);

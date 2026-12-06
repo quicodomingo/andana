@@ -4,6 +4,7 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Navigation indicator: vertical dots on the right side.** Preferred over the scale after comparing mockups; vertical matches the up and down turn of the side knob, and it sits next to the knob. The bottom strip is free for content.
 - **Case shape follows `docs/mockup.png`**: screen leaning back, low wedge, large knob low on the right side. Later AI renders that drift from it (taller, upright box) are not the reference.
 - **Navigation indicator not decided.** The scale and needle from the design system is a proposal, not adopted. Supersedes the "navigation" line below.
 - **One monorepo: github.com/quicodomingo/andana** with `firmware`, `widgets`, `hardware`, `design`, `site`, `tools`, `docs`. Firmware, widget format, simulator and site change together; one place for issues, releases and AI agents. Widget gallery may move to its own repo later if community PRs grow.
