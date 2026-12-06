@@ -103,5 +103,23 @@
       renderNav(el, nav, page.count, page.index);
     }
     if (!embed && page) toolbar();
+    alignInk();
   });
+
+  /* Optical alignment: shift each big number left by its first glyph's side bearing,
+     so its visible edge sits on the margin like the text above and below it.
+     ("1" at 160 px has about 17 px of empty space on its left.) The firmware does the same
+     with the glyph offset from the font data. */
+  function alignInk() {
+    var ctx = document.createElement('canvas').getContext('2d');
+    document.fonts.load('500 160px "Hanken Grotesk"').then(function () {
+      document.querySelectorAll('.t-l').forEach(function (el) {
+        var first = el.textContent.trim().charAt(0);
+        if (!first) return;
+        ctx.font = '500 160px "Hanken Grotesk"';
+        var bearing = -ctx.measureText(first).actualBoundingBoxLeft; // positive = empty space on the left
+        el.style.marginLeft = (-bearing).toFixed(1) + 'px';
+      });
+    });
+  }
 })();

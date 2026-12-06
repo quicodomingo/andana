@@ -50,6 +50,7 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 - **Three languages change layouts.** Spanish and English strings were longer than Catalan in two places and wrapped. Rule: test every widget in ca, es and en; rows never wrap; labels are written short.
 - **The 160 px font can only show digits, colon, degree and minus.** So "3.200" cannot use a thousands separator, and words never go big.
 - **Three sizes are enough.** No screen needed a fourth size.
+- **Align big numbers by their ink.** A "1" at 160 px starts 17 px right of its box. Big numbers are shifted by their first glyph's side bearing; gaps are baseline to cap top (32 px around the big number).
 - **Line colours are approximate.** Get TMB's official values before the firmware.
 
 ## Decided (2026-12-07)

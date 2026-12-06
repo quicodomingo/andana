@@ -4,6 +4,8 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Big numbers align by their visible edge (optical alignment), and spacing is measured baseline to cap top.** The "1" at 160 px has 17 px of empty space on its left, which made times look indented. Measured, not guessed.
+- **No modified font needed for tabular digits.** Hanken Grotesk digits are tabular by default (measured).
 - **Ships use Port de Barcelona open data, not AIS.** aisstream.io shuts down on 2026-12-31 and no longer issues keys. The port data is free, keyless, hourly and richer (operator, origin, destination, terminal). Trade-off: no live positions or map for ships in v1.
 - **Ships widget shows arrivals and departures.** Cargo and photos are not in the data; photos could come later from another source (to research).
 - **Metro: one stop per widget, set in settings;** add the widget twice for two stops. Show delays and service incidents if the TMB API provides them (to verify after registering).

@@ -230,7 +230,9 @@ The flat Rams style is cheap to draw. The known risks:
   - `device-m` 40 px: rows, destinations, times
   - `device-l` 160 px: the big number, digits and a few symbols only
 - **Glyphs:** à è é í ï ò ó ú ü ç ñ, middle dot (l·l), ¡ ¿ €. Check every glyph when generating fonts.
-- **Tabular digits:** bitmap converters ignore OpenType features. If Hanken Grotesk's default digits are proportional, build a renamed copy with tabular digits frozen in (allowed by the OFL).
+- **Tabular digits:** checked 2026-12-07: Hanken Grotesk's default digits are already tabular (all 0 to 9 have the same width), so no modified font is needed.
+- **Optical alignment:** big numbers align by their visible left edge, not their glyph box. Shift each by its first glyph's left side bearing (from the font data; "1" at 160 px has about 17 px). Smaller sizes need no correction (2 to 3 px).
+- **Vertical rhythm:** gaps are measured from a line's baseline to the cap top of the next line: 32 px around the big number. In the 144 px line box of `device-l`, the digits' ink sits 16 px from the top and bottom.
 - **Colour:** neutral UI; `signal` orange (`#F26A2E` on screen) **once per view**: the needle or the one number to act on. Metro line badges use official TMB colours.
 - **Strokes:** 2 px minimum, square ends. No gradients, shadows, blur or transparency.
 - **Navigation indicator:** vertical dots in the right margin (knob side), 12 px, 20 px apart, centred vertically. Replaces the scale proposed in the design system.
@@ -366,7 +368,6 @@ Four tracks run in parallel. Phase numbers below are the order inside each track
 
 | Decision | Status |
 |---|---|
-| Tabular digits in Hanken Grotesk | Check when generating device fonts; build a renamed copy if needed |
 | Full 1024×600 vs masked 2:1 area | Open, decide with mockups |
 | Widget layout format: our own blocks in JSON vs LVGL's XML format | Open, decide before Phase 5. Default: our own blocks |
 | Light sensor or mmWave presence sensor | After v1 |
