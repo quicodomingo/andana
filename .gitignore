@@ -2,6 +2,7 @@
 .DS_Store
 
 # Secrets (use *.example files instead)
+/secrets
 secrets.*
 !secrets.example
 !*.example
