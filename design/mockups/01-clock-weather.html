@@ -7,8 +7,10 @@
 <style>
   .hero { position: absolute; left: 0; top: 40px; }
   .date { position: absolute; left: 0; top: 190px; }
-  .weather { position: absolute; left: 520px; right: 0; top: 46px; }
+  .weather { position: absolute; left: 476px; right: 0; top: 46px; }
   .weather .now { display: flex; align-items: center; gap: 24px; white-space: nowrap; }
+  /* optical alignment: the sun's rays start 10 px inside its 96 px box */
+  .weather .now [data-picto] { margin-left: -10px; }
   .weather .hours { margin-top: 24px; }
   .weather .hours .row { height: 64px; gap: 24px; }
   .weather .hours .h { width: 72px; }

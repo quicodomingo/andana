@@ -5,11 +5,11 @@
 <title>andana · Quick settings</title>
 <link rel="stylesheet" href="mockup.css">
 <style>
-  .list { position: absolute; left: 0; width: 520px; top: 62px; }
+  .list { position: absolute; left: 0; width: 460px; top: 34px; }
   .list .row { height: 72px; position: relative; }
   /* selected row: a needle-like orange bar in the left margin */
   .list .row.sel::before { content: ""; position: absolute; left: -32px; top: 12px; width: 4px; height: 48px; background: var(--signal); }
-  .qr { position: absolute; right: 0; top: 62px; width: 240px; }
+  .qr { position: absolute; left: 476px; top: 56px; width: 240px; }
   .qr .code { width: 240px; height: 240px; background: var(--text); padding: 16px; }
   .qr .code svg { display: block; width: 100%; height: 100%; }
   .qr .t-s { margin-top: 12px; }
@@ -18,9 +18,9 @@
   /* quick settings is an overlay (long press), not a widget: no navigation indicator */
   window.PAGE = { index: 0, count: 5, nav: false };
   window.STRINGS = {
-    ca: { label: 'Ajustos ràpids', b: 'Brillantor', n: 'Mode nit', nv: '22:00 · 07:00', l: 'Idioma', lv: 'Català', a: 'Quant a', av: 'v0.1.0', scan: "Escaneja per obrir els ajustos" },
-    es: { label: 'Ajustes rápidos', b: 'Brillo', n: 'Modo noche', nv: '22:00 · 07:00', l: 'Idioma', lv: 'Español', a: 'Acerca de', av: 'v0.1.0', scan: 'Escanea para abrir los ajustes' },
-    en: { label: 'Quick settings', b: 'Brightness', n: 'Night mode', nv: '22:00 · 07:00', l: 'Language', lv: 'English', a: 'About', av: 'v0.1.0', scan: 'Scan to open settings' }
+    ca: { label: 'Ajustos ràpids', b: 'Brillantor', n: 'Mode nit', nv: '22–07 h', l: 'Idioma', lv: 'Català', a: 'Quant a', av: 'v0.1.0', scan: "Escaneja per obrir els ajustos" },
+    es: { label: 'Ajustes rápidos', b: 'Brillo', n: 'Modo noche', nv: '22–07 h', l: 'Idioma', lv: 'Español', a: 'Acerca de', av: 'v0.1.0', scan: 'Escanea para abrir los ajustes' },
+    en: { label: 'Quick settings', b: 'Brightness', n: 'Night mode', nv: '22–07 h', l: 'Language', lv: 'English', a: 'About', av: 'v0.1.0', scan: 'Scan to open settings' }
   };
 </script>
 <script src="mockup.js"></script>
@@ -32,7 +32,7 @@
 
     <div class="list">
       <div class="row sel"><span class="t-m" data-t="b">Brillantor</span><span class="spacer"></span><span class="t-m muted">70 %</span></div>
-      <div class="row divider"><span class="t-m" data-t="n">Mode nit</span><span class="spacer"></span><span class="t-m muted" data-t="nv">22:00 · 07:00</span></div>
+      <div class="row divider"><span class="t-m" data-t="n">Mode nit</span><span class="spacer"></span><span class="t-m muted" data-t="nv">22–07 h</span></div>
       <div class="row divider"><span class="t-m" data-t="l">Idioma</span><span class="spacer"></span><span class="t-m muted" data-t="lv">Català</span></div>
       <div class="row divider"><span class="t-m" data-t="a">Quant a</span><span class="spacer"></span><span class="t-m muted" data-t="av">v0.1.0</span></div>
     </div>

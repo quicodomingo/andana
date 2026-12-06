@@ -232,6 +232,8 @@ The flat Rams style is cheap to draw. The known risks:
 - **Glyphs:** à è é í ï ò ó ú ü ç ñ, middle dot (l·l), ¡ ¿ €. Check every glyph when generating fonts.
 - **Tabular digits:** checked 2026-12-07: Hanken Grotesk's default digits are already tabular (all 0 to 9 have the same width), so no modified font is needed.
 - **Optical alignment:** big numbers align by their visible left edge, not their glyph box. Shift each by its first glyph's left side bearing (from the font data; "1" at 160 px has about 17 px). Smaller sizes need no correction (2 to 3 px).
+- **Grid:** 12 columns across the 800 px content area (52 px columns, 16 px gutters). Two-column screens split 7 + 5: the right column always starts at column 8 (476 px from the margin). The first line of the right column hangs from the cap top of the big number.
+- **Icons align optically too:** shift by the empty space inside the icon box (for example the 96 px sun, 10 px).
 - **Vertical rhythm:** gaps are measured from a line's baseline to the cap top of the next line: 32 px around the big number. In the 144 px line box of `device-l`, the digits' ink sits 16 px from the top and bottom.
 - **Colour:** neutral UI; `signal` orange (`#F26A2E` on screen) **once per view**: the needle or the one number to act on. Metro line badges use official TMB colours.
 - **Strokes:** 2 px minimum, square ends. No gradients, shadows, blur or transparency.

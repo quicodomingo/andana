@@ -4,6 +4,7 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Screen grid: 12 columns, two-column screens split 7 + 5 at 476 px, right column hangs from the big number's cap top.** Removes the ad hoc column positions (380, 500, 520 px) found in the review.
 - **Big numbers align by their visible edge (optical alignment), and spacing is measured baseline to cap top.** The "1" at 160 px has 17 px of empty space on its left, which made times look indented. Measured, not guessed.
 - **No modified font needed for tabular digits.** Hanken Grotesk digits are tabular by default (measured).
 - **Ships use Port de Barcelona open data, not AIS.** aisstream.io shuts down on 2026-12-31 and no longer issues keys. The port data is free, keyless, hourly and richer (operator, origin, destination, terminal). Trade-off: no live positions or map for ships in v1.

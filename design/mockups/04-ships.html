@@ -8,7 +8,8 @@
   .kind { position: absolute; left: 0; top: 48px; }
   .hero { position: absolute; left: 0; top: 88px; }
   .what { position: absolute; left: 0; top: 238px; width: 460px; }
-  .list { position: absolute; left: 500px; right: 0; top: 46px; }
+  .list .item + .item { border-top: 2px solid var(--line); }
+  .list { position: absolute; left: 476px; right: 0; top: 36px; }
   .list .item { padding: 10px 0; white-space: nowrap; }
   .list .item .row { gap: 12px; }
 </style>
@@ -41,15 +42,15 @@
     </div>
 
     <div class="list">
-      <div class="item divider">
+      <div class="item">
         <div class="row"><span class="t-m">18:00</span><span class="t-s muted" data-t="k1">Surt</span></div>
         <div class="t-s muted" data-t="d1">Creuer · a Marsella</div>
       </div>
-      <div class="item divider">
+      <div class="item">
         <div class="row"><span class="t-m">22:15</span><span class="t-s muted" data-t="k2">Arriba</span></div>
         <div class="t-s muted" data-t="d2">Ferri · des de Maó</div>
       </div>
-      <div class="item divider">
+      <div class="item">
         <div class="row"><span class="t-m">23:30</span><span class="t-s muted" data-t="k3">Surt</span></div>
         <div class="t-s muted" data-t="d3">Contenidors · a Gènova</div>
       </div>
