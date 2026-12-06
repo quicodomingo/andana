@@ -78,7 +78,7 @@ The case is printed at Quico's university once the board is measured.
 
 ## 4. Interaction model
 
-The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **Position indicator: a vertical column of dots in the right margin, on the knob side**, matching the knob's up and down movement. Current widget dot in `text`, others in `line`. Turning "down" means next; confirmed with the real knob.
+The knob is on the **right side** of the case, like a radio tuning knob. Turning the knob changes widget; the content swaps in a single frame. **Position indicator: a vertical column of dots in the right margin, on the knob side**, matching the knob's up and down movement. Current widget dot in `text`, others in `line`. Turning "down" means next; to be confirmed with the real knob.
 
 | Gesture | Action |
 |---|---|
