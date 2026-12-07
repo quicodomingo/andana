@@ -4,6 +4,11 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Website page dots, a wink to the device.** Vertical dots fixed in the right margin of the home page, one per section, the current one orange (same rule as the device). Hover shows the section name, click jumps to it. Hidden on phones (no right margin).
+- **Website menu is sticky and anchor links scroll smoothly** (off when the visitor asks for reduced motion). Sections land just below the menu.
+- **Website responsive before deploying.** Two breakpoints: tablet (up to 1080 px) stacks the blocks with the headline first; phone (up to 720 px) uses 20 px margins, 36 px display type, a sideways-scrolling section menu, the device screen above its list, the parts table as small cards and no date column on the status board.
+- **Website: pictures come first** (section 01, right after the hero), because people want to see the object. Every render opens full screen in a lightbox (arrows, Esc, click outside to close).
+- **Website built with Astro 7 in `/site`.** One catch-all route makes every page in every language (ca `/`, es `/es/`, en `/en/`, localized paths: diari/diario/log, decisions/decisiones). Device screens and renders are copied from `/design` at build time, so `/design` stays the single source. Font self-hosted (Fontsource), no Google Fonts. The decisions page renders this file as is, in English, with a note in each language. Deploy workflow is manual until the repo is public.
 - **"Ginys" is the Catalan word for widgets** on the site and in the UI (es "widgets", en "widgets").
 - **Website device demo: no mouse wheel.** It auto-plays (6 s) and you click a widget name; the page must scroll normally. **New block "Qualsevol pot fer un giny"**: four steps, an example prompt and a draft widget file, and three facts (safe, keys stay home, shareable).
 - **Website: "Tot és obert" section** states that everything is open (firmware, widgets, hardware, design, docs) and how anyone makes widgets with AI in three steps. One orange element per block, always meaning "current" or "act now". The website's device demo slides vertically and auto-plays (6 s, pauses on hover); the device itself still swaps in one frame.

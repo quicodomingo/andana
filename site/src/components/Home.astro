@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import { t, paths, logUrl, formatDate, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+
+const entries = (await getCollection('log', (e) => e.id.startsWith(`${lang}/`)))
+  .sort((a, b) => b.data.num.localeCompare(a.data.num));
+
+const screens = ['01-clock-weather', '02-metro', '03-planes', '04-ships', '05-my-day'];
+const renders = ['v2-01-hero', 'v2-02-side-paper', 'v1-02-side', 'v1-03-front', 'v1-04-hand-on-knob', 'v1-05-top-detail', 'v1-06-in-context'];
+---
+
+<!-- page dots: a wink to the device. One per section, the current one orange, on the right like the knob. -->
+<nav class="pagedots" id="pagedots" aria-label={s.dotsLabel}>
+  {[['inici', s.hero.label], ['fotos', s.pics.title], ['ginys', s.use.title], ['obert', s.open.title], ['fes', s.make.title], ['estat', s.status.title], ['diari', s.log.title], ['decisions', s.decisions.title]].map(([id, label], i) =>
+    <a href={`#${id}`} class={i === 0 ? 'on' : ''} aria-label={label} data-label={label}></a>)}
+</nav>
+
+<!-- the product, leaflet style: picture and spec sheet left, text right -->
+<div class="hero grid" id="inici">
+  <figure>
+    <img src="/renders/v2-01-hero.jpg" alt={s.hero.alt} width="1408" height="768">
+    <figcaption><span class="tag">{s.tag.render}</span><span>{s.hero.caption}</span></figcaption>
+    <table class="spec spec-below">
+      {s.hero.spec.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+    </table>
+  </figure>
+  <div class="text">
+    <div class="label muted">{s.hero.label} · <span class="signal">{s.hero.phase}</span></div>
+    <h1 class="display">{s.hero.title}</h1>
+    <p>{s.hero.p1}</p>
+    <p>{s.hero.p2}</p>
+    <p class="muted">{s.hero.p3}</p>
+  </div>
+</div>
+
+<!-- 01: pictures, first: people want to see the object -->
+<section id="fotos">
+  <div class="sec-head"><span class="num">01</span><h2 class="title">{s.pics.title}</h2><p class="aside small muted">{s.pics.aside}</p></div>
+  <div class="photos">
+    {renders.map((f, i) => <figure class="shot"><button class="zoom" type="button" data-i={i} aria-label={`${s.pics.open}: ${s.pics.renders[i]}`}><img src={`/renders/${f}.jpg`} alt={s.pics.renders[i]} loading="lazy"></button><figcaption><span class="tag">{s.tag.render}</span><span>{String(i + 1).padStart(2, '0')} · {s.pics.renders[i]}</span></figcaption></figure>)}
+    <figure class="shot"><div class="ph-box"><span><span class="signal">{s.pics.next}</span><br>{s.pics.slots[0]}</span></div><figcaption><span class="tag">{s.tag.photo}</span><span>08 · {s.pics.phase} 2</span></figcaption></figure>
+    <figure class="shot"><div class="ph-box"><span>{s.pics.pending}<br>{s.pics.slots[1]}</span></div><figcaption><span class="tag">{s.tag.photo}</span><span>09 · {s.pics.phase} 6</span></figcaption></figure>
+  </div>
+</section>
+
+<dialog class="lightbox" id="lightbox" tabindex="-1" aria-label={s.pics.title}>
+  <img id="lb-img" alt="">
+  <div class="lb-bar">
+    <span class="lb-cap"><span class="tag">{s.tag.render}</span> <span id="lb-cap"></span></span>
+    <span class="lb-ctl">
+      <button type="button" id="lb-prev" aria-label={s.pics.prev}>←</button>
+      <span id="lb-count"></span>
+      <button type="button" id="lb-next" aria-label={s.pics.next2}>→</button>
+      <button type="button" id="lb-close" aria-label={s.pics.close}>{s.pics.close}</button>
+    </span>
+  </div>
+</dialog>
+
+<!-- 02: the device, live -->
+<section id="ginys">
+  <div class="sec-head"><span class="num">02</span><h2 class="title">{s.use.title}</h2><p class="aside small muted">{s.use.aside}</p></div>
+  <div class="grid device-area">
+    <div class="list">
+      <ol class="wlist" id="wlist">
+        {s.use.widgets.map((w, i) => <li class={i === 0 ? 'on' : ''}><span class="n">{i + 1}</span><span>{w}</span><span class="bar"></span></li>)}
+      </ol>
+      <dl class="howto small">
+        {s.use.howto.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+      </dl>
+    </div>
+    <div class="device-col">
+      <div class="frame" id="frame"><div class="device" id="device"><div class="stage" id="stage">
+        <div class="track" id="track">
+          {screens.map((f, i) => <iframe src={`/mockups/${f}.html?embed&lang=${lang}&nav=none`} tabindex="-1" title={s.use.widgets[i]} style={`top:${i * 600}px`}></iframe>)}
+        </div>
+        <div class="dots" id="dots">{screens.map((_, i) => <span class={i === 0 ? 'dot on' : 'dot'}></span>)}</div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03: everything is open -->
+<section id="obert">
+  <div class="sec-head"><span class="num">03</span><h2 class="title">{s.open.title}</h2><p class="aside small muted">{s.open.aside}</p></div>
+  <div class="grid why">
+    <div class="lead">
+      <p class="display-s">{s.open.lead}</p>
+      <p>{s.open.p1}</p>
+      <p class="muted">{s.open.p2}</p>
+    </div>
+    <ul class="rights">
+      {s.open.rights.map(([k, v], i) => <li><b>{k}</b><span class="muted">{v}{i === 3 && <> <a href="#fes">{s.open.how}</a>.</>}</span></li>)}
+    </ul>
+  </div>
+  <div class="grid open"><div class="parts">
+    <table class="spec">
+      <tr class="head"><th class="label muted">{s.open.head[0]}</th><td class="label muted">{s.open.head[1]}</td><td class="lic label muted">{s.open.head[2]}</td><td class="when label muted">{s.open.head[3]}</td></tr>
+      {s.open.parts.map(([a, b, c, d]) => <tr><th>{a}</th><td>{b}</td><td class="lic">{c}</td><td class="when">{d.startsWith('now:') ? <span class="signal">{d.slice(4)}</span> : d}</td></tr>)}
+    </table>
+    <p class="small muted note">{s.open.note}</p>
+  </div></div>
+</section>
+
+<!-- 04: anyone can make a widget -->
+<section id="fes">
+  <div class="sec-head"><span class="num">04</span><h2 class="title">{s.make.title}</h2><p class="aside small muted">{s.make.aside}</p></div>
+  <div class="grid make">
+    <div class="lead">
+      <p class="display-s">{s.make.lead}</p>
+      <ol class="steps">
+        {s.make.steps.map(([b, p], i) => <li><span class={i === 3 ? 'n signal' : 'n'}>{i + 1}</span><div><b>{b}</b> {p}</div></li>)}
+      </ol>
+    </div>
+    <div class="example">
+      <div class="label muted">{s.make.example}</div>
+      <dl class="ex">
+        <dt>{s.make.you}</dt><dd class="quote">{s.make.quote}</dd>
+        <dt>{s.make.ai}</dt><dd>{s.make.aiText}</dd>
+        <dd><pre class="code">{s.make.code}</pre><span class="small muted">{s.make.draft}</span></dd>
+        <dt>{s.make.device}</dt><dd>{s.make.deviceText}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="grid facts">
+    {s.make.facts.map(([k, v]) => <div><b>{k}</b><span class="muted">{v}</span></div>)}
+  </div>
+</section>
+
+<!-- 05: status board -->
+<section id="estat">
+  <div class="sec-head"><span class="num">05</span><h2 class="title">{s.status.title}</h2><p class="aside small muted">{s.status.aside}</p></div>
+  <table class="board">
+    <tr>{s.status.head.map((h, i) => <th class={i === 3 ? 'label muted when' : 'label muted'}>{h}</th>)}</tr>
+    {s.status.rows.map(([n, what, st, when, cls]) => <tr class={cls}><td class="ph">{n}</td><td class="what">{what}</td><td class="st">{st}</td><td class="when">{when}</td></tr>)}
+  </table>
+</section>
+
+<!-- 06: notebook -->
+<section id="diari">
+  <div class="sec-head"><span class="num">06</span><h2 class="title">{s.log.title}</h2><p class="aside small muted">{s.log.aside}</p></div>
+  <ol class="log">
+    {entries.map((e, i) => (
+      <li>
+        <div class="id"><b class={i === 0 ? 'signal' : ''}>{e.data.num}</b><span class="small muted">{formatDate(lang, e.data.date)}</span></div>
+        <div class="body"><h3><a href={logUrl(lang, e.data.num)}>{e.data.title}</a></h3><p class="muted">{e.data.summary}</p></div>
+        <dl class="credit"><dt>{s.log.ai}</dt><dd>{e.data.ai}</dd><dt>{s.log.human}</dt><dd>{e.data.human}</dd></dl>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<!-- 07: public decision log -->
+<section id="decisions">
+  <div class="sec-head"><span class="num">07</span><h2 class="title">{s.decisions.title}</h2><p class="aside small muted">{s.decisions.aside} <a href={paths.decisions[lang]}>{s.decisions.all}</a>.</p></div>
+  <ul class="dec">
+    {s.decisions.items.map(([d, txt], i) => <li><span class={i === 0 ? 'd signal' : 'd'}>{d}</span><span>{txt}</span></li>)}
+  </ul>
+</section>
+
+
+<script>
+  // Live device: auto-plays (6 s per widget, pauses on hover) and a click on a widget name jumps to it.
+  // No mouse wheel: the page scrolls normally. Screens slide vertically, the dots stay still.
+  const DURATION = 6000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const device = document.getElementById('device')!;
+  const stage = document.getElementById('stage')!;
+  const track = document.getElementById('track')!;
+  const frame = document.getElementById('frame')!;
+  const list = document.getElementById('wlist')!;
+  const items = Array.from(list.querySelectorAll('li'));
+  const dots = Array.from(document.querySelectorAll('#dots .dot'));
+  const n = items.length;
+  let index = 0, elapsed = 0, paused = false, last = performance.now();
+
+  const fit = () => { stage.style.transform = `scale(${device.clientWidth / 1024})`; };
+  const show = (i: number) => {
+    index = (i + n) % n;
+    track.style.transform = `translateY(${-index * 600}px)`;
+    dots.forEach((d, k) => d.classList.toggle('on', k === index));
+    items.forEach((li, k) => { li.classList.toggle('on', k === index); (li.querySelector('.bar') as HTMLElement).style.width = '0'; });
+    elapsed = 0;
+  };
+  const tick = (now: number) => {
+    const dt = now - last; last = now;
+    if (!paused && !reduce) {
+      elapsed += dt;
+      (items[index].querySelector('.bar') as HTMLElement).style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+      if (elapsed >= DURATION) show(index + 1);
+    }
+    requestAnimationFrame(tick);
+  };
+  items.forEach((li, k) => li.addEventListener('click', () => show(k)));
+  [frame, list].forEach((el) => {
+    el.addEventListener('mouseenter', () => { paused = true; });
+    el.addEventListener('mouseleave', () => { paused = false; });
+  });
+  if (reduce) track.style.transition = 'none';
+  window.addEventListener('resize', fit);
+  fit(); show(0); requestAnimationFrame(tick);
+
+  // Lightbox: click a render to see it full screen. Arrow keys or buttons to move, Esc or click outside to close.
+  const lb = document.getElementById('lightbox') as HTMLDialogElement;
+  const lbImg = document.getElementById('lb-img') as HTMLImageElement;
+  const shots = Array.from(document.querySelectorAll<HTMLButtonElement>('button.zoom'));
+  let cur = 0, opener: HTMLElement | null = null;
+  const open = (i: number) => {
+    cur = (i + shots.length) % shots.length;
+    const img = shots[cur].querySelector('img')!;
+    lbImg.src = img.src; lbImg.alt = img.alt;
+    document.getElementById('lb-cap')!.textContent = img.alt;
+    document.getElementById('lb-count')!.textContent = `${cur + 1} / ${shots.length}`;
+    if (!lb.open) { lb.showModal(); lb.focus(); }
+  };
+  shots.forEach((b, i) => b.addEventListener('click', () => { opener = b; open(i); }));
+  document.getElementById('lb-prev')!.addEventListener('click', () => open(cur - 1));
+  document.getElementById('lb-next')!.addEventListener('click', () => open(cur + 1));
+  document.getElementById('lb-close')!.addEventListener('click', () => lb.close());
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') open(cur + 1);
+    if (e.key === 'ArrowLeft') open(cur - 1);
+  });
+  lb.addEventListener('close', () => opener?.focus());
+
+  // Page dots: the section whose top passed 40 % of the window is the current one.
+  const pd = Array.from(document.querySelectorAll<HTMLAnchorElement>('#pagedots a'));
+  const targets = pd.map((a) => document.getElementById(a.hash.slice(1))!);
+  const spy = () => {
+    const line = window.innerHeight * 0.4;
+    let cur = 0;
+    targets.forEach((el, i) => { if (el.getBoundingClientRect().top <= line) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = targets.length - 1;
+    pd.forEach((a, i) => { a.classList.toggle('on', i === cur); if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  };
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  spy();
+</script>

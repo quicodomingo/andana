@@ -1,0 +1,80 @@
+---
+// Every page in every language comes from here: home, devlog entries and the decisions log.
+// Catalan has no prefix (/), Spanish is /es/, English is /en/.
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { langs, paths, logUrl, formatDate, t, repo, type Lang } from '../i18n';
+
+export async function getStaticPaths() {
+  const strip = (url: string) => url.replace(/^\/|\/$/g, '') || undefined;
+  const all = <T extends string>(map: Record<Lang, T>) => ({ ca: map.ca, es: map.es, en: map.en });
+  const log = await getCollection('log');
+  const out: any[] = [];
+  for (const lang of langs) {
+    out.push({ params: { path: strip(paths.home[lang]) }, props: { kind: 'home', lang, alternates: all(paths.home) } });
+    out.push({ params: { path: strip(paths.decisions[lang]) }, props: { kind: 'decisions', lang, alternates: all(paths.decisions) } });
+    const mine = log.filter((e) => e.id.startsWith(`${lang}/`)).sort((a, b) => a.data.num.localeCompare(b.data.num));
+    mine.forEach((entry, i) => {
+      const num = entry.data.num;
+      out.push({
+        params: { path: strip(logUrl(lang, num)) },
+        props: {
+          kind: 'log', lang, entry, prev: mine[i - 1] ?? null, next: mine[i + 1] ?? null,
+          alternates: { ca: logUrl('ca', num), es: logUrl('es', num), en: logUrl('en', num) },
+        },
+      });
+    });
+  }
+  return out;
+}
+
+const { kind, lang, alternates, entry, prev, next } = Astro.props as any;
+const l = lang as Lang;
+const s = t[l];
+let Content: any = null;
+if (kind === 'log') ({ Content } = await render(entry));
+if (kind === 'decisions') {
+  const [doc] = await getCollection('decisions');
+  ({ Content } = await render(doc));
+}
+---
+{kind === 'home' && (
+  <Base lang={l} alternates={alternates}><Home lang={l} /></Base>
+)}
+
+{kind === 'log' && (
+  <Base lang={l} alternates={alternates} title={`${s.log.entry} ${entry.data.num} · ${entry.data.title}`} description={entry.data.summary}>
+    <div class="article-head grid">
+      <div class="meta">
+        <div class="label signal">{s.log.entry} {entry.data.num}</div>
+        <div class="small muted">{formatDate(l, entry.data.date)}<br>{entry.data.phase}</div>
+      </div>
+      <h1 class="display">{entry.data.title}</h1>
+    </div>
+    <div class="article grid">
+      <div class="prose"><Content /></div>
+      <aside class="side">
+        <dl class="credit">
+          <dt>{s.log.ai}</dt><dd>{entry.data.ai}</dd>
+          <dt>{s.log.human}</dt><dd>{entry.data.human}</dd>
+          {entry.data.files && <><dt>{s.log.files}</dt><dd><a href={`${repo}/tree/main/${entry.data.files}`}>{entry.data.files}</a></dd></>}
+        </dl>
+      </aside>
+    </div>
+    <nav class="pager">
+      {prev ? <a href={logUrl(l, prev.data.num)}>← {s.log.entry} {prev.data.num} · {prev.data.title}</a> : <a href={`${paths.home[l]}#diari`}>← {s.log.back}</a>}
+      {next ? <a href={logUrl(l, next.data.num)}>{s.log.entry} {next.data.num} · {next.data.title} →</a> : <span></span>}
+    </nav>
+  </Base>
+)}
+
+{kind === 'decisions' && (
+  <Base lang={l} alternates={alternates} title={s.decisions.title} description={s.decisions.pageLead}>
+    <div class="article-head grid">
+      <div class="meta"><div class="label signal">docs/decisions.md</div></div>
+      <div class="intro"><h1 class="display">{s.decisions.title}</h1><p class="lead-p">{s.decisions.pageLead}</p><p class="small muted">{s.decisions.pageNote} {s.decisions.source}: <a href={`${repo}/blob/main/docs/decisions.md`}>GitHub</a>.</p></div>
+    </div>
+    <div class="article grid"><div class="prose decisions-log" lang="en"><Content /></div></div>
+  </Base>
+)}

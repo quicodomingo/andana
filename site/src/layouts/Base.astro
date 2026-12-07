@@ -1,0 +1,66 @@
+---
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '../styles/site.css';
+import { t, paths, repo, type Lang } from '../i18n';
+
+interface Props { lang: Lang; title?: string; description?: string; alternates: Record<Lang, string>; image?: string }
+const { lang, title, description, alternates, image = '/renders/v2-01-hero.jpg' } = Astro.props;
+const s = t[lang];
+const home = paths.home[lang];
+const pageTitle = title ? `${title} · andana` : s.htmlTitle;
+const desc = description ?? s.description;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{pageTitle}</title>
+  <meta name="description" content={desc}>
+  <link rel="canonical" href={canonical}>
+  {Object.entries(alternates).map(([l, href]) => <link rel="alternate" hreflang={l} href={new URL(href, Astro.site)}>)}
+  <link rel="alternate" hreflang="x-default" href={new URL(alternates.ca, Astro.site)}>
+  <meta property="og:title" content={pageTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:image" content={new URL(image, Astro.site)}>
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href={home}>andana</a>
+    <nav>
+      <a href={`${home}#diari`}>{s.nav.log}</a>
+      <a href={`${home}#ginys`}>{s.nav.widgets}</a>
+      <a href={`${home}#obert`}>{s.nav.open}</a>
+      <a href={`${home}#fes`}>{s.nav.make}</a>
+      <a href={paths.decisions[lang]}>{s.nav.decisions}</a>
+      <span class="soon">{s.nav.build}</span>
+      <a href={repo}>{s.nav.github}</a>
+    </nav>
+    <div class="lang">
+      {(['ca', 'es', 'en'] as Lang[]).map((l) => <a class={l === lang ? 'on' : ''} href={alternates[l]} hreflang={l} lang={l}>{l}</a>)}
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="colophon">
+    <div class="grid">
+      {s.footer.map(([h, p]) => <div><b>{h}</b>{p}</div>)}
+    </div>
+  </footer>
+</div>
+<script>
+  // Anchors land just below the sticky menu, whatever its height (it wraps on small screens).
+  const header = document.querySelector('header.top') as HTMLElement;
+  const setH = () => document.documentElement.style.setProperty('--header-h', `${header.offsetHeight - 32}px`);
+  new ResizeObserver(setH).observe(header);
+  setH();
+</script>
+</body>
+</html>

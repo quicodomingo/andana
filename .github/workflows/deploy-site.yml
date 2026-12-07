@@ -1,0 +1,33 @@
+# Builds /site with Astro and publishes it to GitHub Pages (andana.quicodomingo.com).
+# Runs on every push to main that touches the site or what it shows, or by hand from the Actions tab.
+name: Deploy site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'design/mockups/**', 'design/renders/**', 'docs/decisions.md', '.github/workflows/deploy-site.yml']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
