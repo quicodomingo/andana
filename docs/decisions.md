@@ -4,6 +4,8 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **L9 keeps its official orange** (`#FB712B`), even though it is close to `signal`: a line badge is information people recognise.
+- **No incident strip and no delays on the metro widget in v1.** Tested the TMB real-time API: it gives destination and the next 2 trains per platform, but no delay field and there is no alerts API. The delay style can come back for sources that have delays (Rodalies, buses).
 - **The current widget's dot is orange.** Every screen keeps one constant orange touch, next to the orange knob, taking the role the needle had in the design system. Content still only turns orange to say "act now".
 - **Alarm clock lives in the clock widget**, not in quick settings: quick settings are for the device, the alarm belongs to time. Press on the clock to set it; full alarm management on the settings site. Ringing screen: time in orange, press to stop, turn to snooze.
 - **Screen grid: 12 columns, two-column screens split 7 + 5 at 476 px, right column hangs from the big number's cap top.** Removes the ad hoc column positions (380, 500, 520 px) found in the review.

@@ -21,7 +21,7 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 |---|---|---|---|---|---|
 | Clock and weather (first, idle) | What time is it, what is it like outside? | Time | Now (pictogram 96 px) + next 3 hours (40 px); next alarm, muted | When the alarm rings (time in orange) | Set the alarm |
 | Alarm (inside clock) | When do I wake up? | Alarm time; the field being edited is underlined in orange | Repeat, snooze, on/off | Ringing | Next field; turn changes value |
-| Metro and bus | When is my next train? | Minutes to next departure | 2 more departures; delays as muted "+3 min"; incident in the bottom strip | Leave now (under 2 to 3 min, configurable) | Other direction / lines at the stop |
+| Metro and bus | When is my next train? | Minutes to next departure | next departures for every line at the stop (API gives 2 per platform) | Leave now (under 2 to 3 min, configurable) | Other direction / lines at the stop |
 | Planes overhead | What is that plane? | Altitude of the closest plane | 2 other planes + mini map | Never | Bigger map |
 | Ships | What is arriving or leaving the port? | Time of next movement | Next 3 arrivals and departures; ship, type, operator, port, terminal | Never | Full list for today |
 | My day | What is next today? | None: a list | 4 events, past ones muted | Event starts in under 5 min | Scroll the day |
@@ -58,7 +58,7 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 ## Decided (2026-12-07)
 
 1. Navigation indicator: vertical dots on the right, knob side.
-2. Metro: one stop per widget, set in settings. Show delays and incidents if the API allows.
+2. Metro: one stop per widget, set in settings. No delays or incidents in v1: the TMB API has neither (tested). L9 keeps its official orange.
 3. Planes: keep the mini map.
 4. Ships: arrivals and departures, with as much ship detail as the port data gives.
 5. Clock and weather: first widget and idle screen.
@@ -68,5 +68,3 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 
 - Use of the bottom strip (free since the dots moved to the side): incidents only, or more rows?
 - Ship photos: is there a free, licensed source?
-- L9 badge orange vs `signal` orange: keep the official colour (information) or adjust?
-- Metro service alerts: TMB documents no alerts API. Find another source or drop the incident strip.

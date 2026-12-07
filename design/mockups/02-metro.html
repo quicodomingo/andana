@@ -10,17 +10,13 @@
   .dest .platform { margin-top: 8px; }
   .list { position: absolute; left: 0; right: 0; top: 232px; }
   .list .row { height: 72px; }
-  .delay { margin-left: -4px; }
-  /* incident: uses the bottom strip freed by the vertical dots. Information, not "act now": no orange */
-  .incident { position: absolute; left: 112px; right: 112px; bottom: 40px; height: 64px; gap: 16px; border-top: 2px solid var(--line); padding-top: 16px; }
-  .incident .mark { width: 24px; height: 24px; flex: none; }
 </style>
 <script>
   window.PAGE = { index: 1, count: 5 };
   window.STRINGS = {
-    ca: { label: 'Metro · Paral·lel', platform: 'Andana 1 · surt ara', delay: '+3 min', incident: 'Servei interromput entre Universitat i Sants' },
-    es: { label: 'Metro · Paral·lel', platform: 'Andén 1 · sale ahora', delay: '+3 min', incident: 'Servicio interrumpido entre Universitat y Sants' },
-    en: { label: 'Metro · Paral·lel', platform: 'Platform 1 · leaving now', delay: '+3 min', incident: 'No service between Universitat and Sants' }
+    ca: { label: 'Metro · Paral·lel', platform: 'Andana 1 · surt ara' },
+    es: { label: 'Metro · Paral·lel', platform: 'Andén 1 · sale ahora' },
+    en: { label: 'Metro · Paral·lel', platform: 'Platform 1 · leaving now' }
   };
 </script>
 <script src="mockup.js"></script>
@@ -44,20 +40,12 @@
       <div class="row divider">
         <span class="badge l3">L3</span><span class="t-m">Zona Universitària</span><span class="spacer"></span><span class="t-m">04 min</span>
       </div>
-      <!-- delayed departure: time shown already includes the delay, the delay is a muted note -->
       <div class="row divider">
-        <span class="badge l2">L2</span><span class="t-m">Badalona Pompeu Fabra</span><span class="spacer"></span><span class="t-s muted delay" data-t="delay">+3 min</span><span class="t-m">10 min</span>
+        <span class="badge l2">L2</span><span class="t-m">Badalona Pompeu Fabra</span><span class="spacer"></span><span class="t-m">07 min</span>
       </div>
     </div>
   </div>
 
-  <div class="row incident">
-    <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="#EDECE8" stroke-width="2" stroke-linecap="square" aria-hidden="true">
-      <path d="M12 3 L22 21 H2 Z"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="12" y1="17" x2="12" y2="18"/>
-    </svg>
-    <span class="badge l1">L1</span>
-    <span class="t-s" data-t="incident">Servei interromput entre Universitat i Sants</span>
-  </div>
 </div>
 </body>
 </html>
