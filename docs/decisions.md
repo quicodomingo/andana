@@ -4,6 +4,9 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **"Ginys" is the Catalan word for widgets** on the site and in the UI (es "widgets", en "widgets").
+- **Website device demo: no mouse wheel.** It auto-plays (6 s) and you click a widget name; the page must scroll normally. **New block "Qualsevol pot fer un giny"**: four steps, an example prompt and a draft widget file, and three facts (safe, keys stay home, shareable).
+- **Website: "Tot és obert" section** states that everything is open (firmware, widgets, hardware, design, docs) and how anyone makes widgets with AI in three steps. One orange element per block, always meaning "current" or "act now". The website's device demo slides vertically and auto-plays (6 s, pauses on hover); the device itself still swaps in one frame.
 - **Website: Catalan first** (then Spanish and English), **voice "we"** (Quico and AI), with AI's and Quico's parts credited concretely in every post. **The decisions log is a public page.** Mockups and renders for now; Quico adds real photos as the build happens.
 - **Website direction: a 1960s Braun product leaflet or Vitsœ catalogue crossed with an engineer's notebook.** Paper theme, spec table, status board, numbered log entries, live device mockups; no landing-page patterns.
 - **L9 keeps its official orange** (`#FB712B`), even though it is close to `signal`: a line badge is information people recognise.

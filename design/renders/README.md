@@ -12,3 +12,8 @@ AI-generated product images (Gemini), v1, 2026-12-07. Shape reference: `docs/moc
 | `v1-06-in-context.jpg` | Home office in Barcelona, evening |
 
 These are concept images, not CAD. Proportions will change once the real board is measured.
+
+## v2 (2026-12-07)
+- `v2-01-hero.jpg`: v1 hero with the real clock screen and vertical dots (`screen-clock-dots.png`). Gemini misspelled "Alarma" as "Alanna" on screen.
+- `v2-02-side-paper.jpg`: side profile on the Paper background.
+- `screen-clock-dots.png`: the screen image used as input.

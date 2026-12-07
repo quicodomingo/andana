@@ -14,6 +14,8 @@
     <nav>
       <a href="#diari">Diari</a>
       <a href="#ginys">Ginys</a>
+      <a href="#obert">Codi obert</a>
+      <a href="#fes">Fes un giny</a>
       <a href="#decisions">Decisions</a>
       <span class="soon">Construcció · aviat</span>
       <a href="https://github.com/quicodomingo/andana">GitHub</a>
@@ -24,21 +26,23 @@
   <!-- the product, leaflet style: picture left, sheet right -->
   <div class="hero grid">
     <figure>
-      <img src="img/v1-01-hero.jpg" alt="andana sobre una taula de fusta, amb la roda taronja al costat dret i el nom a la pantalla">
-      <figcaption><span class="tag">Render</span><span>v1 · 7 de desembre de 2026 · imatge generada amb Gemini, encara no és l'objecte real</span></figcaption>
+      <img src="img/v2-01-hero.jpg" alt="andana sobre una taula de fusta, amb la roda taronja al costat dret i el rellotge a la pantalla">
+      <figcaption><span class="tag">Render</span><span>v2 · 7 de desembre de 2026 · imatge generada amb Gemini, encara no és l'objecte real</span></figcaption>
       <table class="spec spec-below">
         <tr><th>Pantalla</th><td>7 polzades, 1024 × 600, IPS</td></tr>
         <tr><th>Control</th><td>Una roda al costat dret: girar, prémer, mantenir premut</td></tr>
         <tr><th>Xip</th><td>ESP32-P4 amb ESP32-C6 (Wi-Fi 6)</td></tr>
         <tr><th>Dades</th><td>Directament de cada font. Sense servidor propi</td></tr>
         <tr><th>Idiomes</th><td>Català, castellà, anglès</td></tr>
-        <tr><th>Llicència</th><td>Codi MIT · maquinari i documents CC BY-SA 4.0</td></tr>
+        <tr><th>Codi obert</th><td>Programari i ginys MIT · maquinari, disseny i documents CC BY-SA 4.0</td></tr>
+        <tr><th>Ginys nous</th><td>Els crees amb IA, sense programar</td></tr>
       </table>
     </figure>
     <div class="text">
-      <div class="label muted">Fitxa 01 · Fase 1 de 7</div>
+      <div class="label muted">Fitxa 01 · <span class="signal">Fase 1 de 7</span></div>
       <h1 class="display">Una pantalla d'escriptori de codi obert. Dissenyada amb IA. Construeix la teva.</h1>
       <p>andana mostra una cosa cada vegada: el proper metro, els avions que passen per sobre, els vaixells del port, el teu dia, el temps. Una sola roda ho controla tot. No hi ha servidors ni comptes: l'aparell va a buscar les dades directament a la font.</p>
+      <p>Tot és obert: el programari de l'aparell, els ginys, els plànols de la carcassa i aquesta web. I qualsevol pot crear ginys nous amb IA, sense saber programar.</p>
       <p class="muted">La fem amb IA a cada pas i ho expliquem tot aquí: què ha fet la IA, què ha decidit una persona i què ha sortit malament.</p>
 
     </div>
@@ -49,16 +53,16 @@
     <div class="sec-head">
       <span class="num">01</span>
       <h2 class="title">Com es fa servir</h2>
-      <p class="aside small muted">Aquestes són les pantalles reals, a 1024 × 600, amb dades de demostració. Fes girar la roda del ratolí sobre la pantalla, com si fos la roda d'andana.</p>
+      <p class="aside small muted">Les pantalles reals, a 1024 × 600, amb dades de demostració. Passen soles cada 6 segons, com si algú girés la roda. Fes clic en un giny per anar-hi.</p>
     </div>
     <div class="grid device-area">
       <div class="list">
         <ol class="wlist" id="wlist">
-          <li class="on"><span class="n">1</span><span>Rellotge i temps</span></li>
-          <li><span class="n">2</span><span>Metro i bus</span></li>
-          <li><span class="n">3</span><span>Avions a sobre</span></li>
-          <li><span class="n">4</span><span>Vaixells al port</span></li>
-          <li><span class="n">5</span><span>El meu dia</span></li>
+          <li class="on"><span class="n">1</span><span>Rellotge i temps</span><span class="bar"></span></li>
+          <li><span class="n">2</span><span>Metro i bus</span><span class="bar"></span></li>
+          <li><span class="n">3</span><span>Avions a sobre</span><span class="bar"></span></li>
+          <li><span class="n">4</span><span>Vaixells al port</span><span class="bar"></span></li>
+          <li><span class="n">5</span><span>El meu dia</span><span class="bar"></span></li>
         </ol>
         <dl class="howto small">
           <dt>Girar</dt><dd>Canvia de giny. El punt taronja de la dreta indica on ets.</dd>
@@ -67,15 +71,96 @@
         </dl>
       </div>
       <div class="device-col">
-        <div class="frame"><div class="device" id="device"></div></div>
+        <div class="frame" id="frame"><div class="device" id="device"><div class="stage" id="stage"><div class="track" id="track"></div><div class="dots" id="dots"></div></div></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 02: status board -->
-  <section id="estat">
+  <!-- 02: everything is open -->
+  <section id="obert">
     <div class="sec-head">
       <span class="num">02</span>
+      <h2 class="title">Tot és obert</h2>
+      <p class="aside small muted">Res d'andana és secret. Cada part es publica quan és a punt.</p>
+    </div>
+    <div class="grid why">
+      <div class="lead">
+        <p class="display-s">Codi obert vol dir que tot el que cal per fer una andana és públic i gratuït, i que en pots fer el que vulguis.</p>
+        <p>No hi ha cap part tancada: ni el programari, ni els plànols, ni el disseny. Si et compres les peces, la pots muntar tu. Si no t'agrada una pantalla, la pots canviar. Si vols fer-ne una versió diferent, la pots fer i compartir.</p>
+        <p class="muted">I no depèn de nosaltres. andana no es connecta a cap servidor nostre ni necessita cap compte. Si un dia deixem el projecte, la teva continua funcionant i el codi continua disponible.</p>
+      </div>
+      <ul class="rights">
+        <li><b>Mirar-ho tot</b><span class="muted">Cada línia de codi, cada plànol i cada decisió, amb el motiu.</span></li>
+        <li><b>Construir-la</b><span class="muted">Llista de peces amb preus, fitxers per imprimir la carcassa en 3D i una guia pas a pas.</span></li>
+        <li><b>Canviar-la</b><span class="muted">Ajusta el que vulguis: pantalles, idiomes, la forma de la carcassa.</span></li>
+        <li><b>Fer-hi ginys nous</b><span class="muted">Sense programar: ho expliques a una IA i la IA l'escriu. <a href="#fes">Com es fa</a>.</span></li>
+        <li><b>Compartir-la</b><span class="muted">Pots publicar les teves millores. L'única condició: mantenir-les obertes i citar l'origen.</span></li>
+      </ul>
+    </div>
+    <div class="grid open">
+      <div class="parts">
+        <table class="spec">
+          <tr class="head"><th class="label muted">Part</th><td class="label muted">Què inclou</td><td class="lic label muted">Llicència</td><td class="when label muted">Es publica</td></tr>
+          <tr><th>Programari</th><td>El que corre dins l'aparell: pantalla, roda, Wi-Fi, ginys</td><td class="lic">MIT</td><td class="when">Fase 3</td></tr>
+          <tr><th>Ginys</th><td>Cada giny és un fitxer de text llegible, no un programa</td><td class="lic">MIT</td><td class="when">Fase 5</td></tr>
+          <tr><th>Maquinari</th><td>Llista de peces amb preus, connexions, fitxers 3D de la carcassa</td><td class="lic">CC BY-SA 4.0</td><td class="when">Fase 2</td></tr>
+          <tr><th>Disseny</th><td>Sistema de disseny, tipografia, pictogrames, maquetes</td><td class="lic">CC BY-SA 4.0</td><td class="when"><span class="signal">Ara</span></td></tr>
+          <tr><th>Documents</th><td>Especificació, decisions, guia de construcció, aquesta web</td><td class="lic">CC BY-SA 4.0</td><td class="when">Des de la fase 0</td></tr>
+        </table>
+        <p class="small muted note">Tot viu en un sol repositori a GitHub. MIT: pots fer servir el codi per a qualsevol cosa, també comercial. CC BY-SA 4.0: igual, però el que en derivis ha de ser obert amb la mateixa llicència i citar andana.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: anyone can make a widget -->
+  <section id="fes">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2 class="title">Qualsevol pot fer un giny</h2>
+      <p class="aside small muted">Un giny és una pantalla d'andana: el metro, el temps, el teu dia. No cal saber programar per fer-ne un de nou. Només cal saber què vols veure.</p>
+    </div>
+    <div class="grid make">
+      <div class="lead">
+        <p class="display-s">Li expliques a una IA què vols veure. Ella escriu el giny. Tu prems la roda.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Explica què vols veure.</b> A Claude, ChatGPT o la IA que facis servir, amb les teves paraules.</div></li>
+          <li><span class="n">2</span><div><b>La IA escriu el giny.</b> Li donem una guia pensada per a IA, exemples i les regles de disseny, perquè el giny sembli d'andana.</div></li>
+          <li><span class="n">3</span><div><b>El proves al navegador.</b> Un simulador mostra la pantalla tal com sortirà, abans de tocar l'aparell.</div></li>
+          <li><span class="n signal">4</span><div><b>Instal·la'l i prem la roda.</b> Un botó l'envia a la teva andana. Prémer la roda ho confirma.</div></li>
+        </ol>
+      </div>
+      <div class="example">
+        <div class="label muted">Exemple</div>
+        <dl class="ex">
+          <dt>Tu</dt>
+          <dd class="quote">«Vull veure els propers busos de la parada de sota de casa, la 1265. Si en falta menys de 5 minuts, que es vegi molt.»</dd>
+          <dt>La IA</dt>
+          <dd>Escriu un fitxer de text curt. No és un programa: descriu d'on surten les dades i quins blocs de pantalla fa servir.</dd>
+          <dd><pre class="code">{
+  "nom": "Bus de casa",
+  "dades": "TMB · parada 1265",
+  "cada": "30 s",
+  "etiqueta": "Bus · {parada}",
+  "gran": "{proper} min",
+  "avis_si": "{proper} &lt; 5",
+  "files": "{seguents}"
+}</pre><span class="small muted">Esbós. El format definitiu es publica a la fase 5.</span></dd>
+          <dt>andana</dt>
+          <dd>El mostra com qualsevol altre giny: mateixa lletra, mateixa reixeta, mateixa roda.</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="grid facts">
+      <div><b>Segur</b><span class="muted">Un giny no pot executar codi. Només llegeix dades i les posa a la pantalla.</span></div>
+      <div><b>Les teves claus, a casa</b><span class="muted">Si una font demana clau, es guarda a l'aparell, mai dins el giny que comparteixes.</span></div>
+      <div><b>Per compartir</b><span class="muted">Els ginys que publiquis aniran a una galeria, perquè altres els instal·lin amb un clic.</span></div>
+    </div>
+  </section>
+
+  <!-- 04: status board -->
+  <section id="estat">
+    <div class="sec-head">
+      <span class="num">04</span>
       <h2 class="title">Estat del projecte</h2>
       <p class="aside small muted">Set fases, de la idea a una andana que qualsevol pugui construir amb la documentació.</p>
     </div>
@@ -92,16 +177,16 @@
     </table>
   </section>
 
-  <!-- 03: notebook -->
+  <!-- 05: notebook -->
   <section id="diari">
     <div class="sec-head">
-      <span class="num">03</span>
+      <span class="num">05</span>
       <h2 class="title">Diari</h2>
       <p class="aside small muted">Un registre per cada pas. Cada entrada diu què ha fet la IA i què ha decidit una persona.</p>
     </div>
     <ol class="log">
       <li>
-        <div class="id"><b>003</b><span class="small muted">7 de desembre de 2026</span></div>
+        <div class="id"><b class="signal">003</b><span class="small muted">7 de desembre de 2026</span></div>
         <div class="body">
           <h3><a href="#">Les dades del port, millor que l'AIS</a></h3>
           <p class="muted">El servei de posicions de vaixells que volíem fer servir tanca el 31 de desembre. Les dades obertes del Port de Barcelona són gratuïtes, no demanen clau i diuen més: naviliera, origen, destinació i terminal. Perdem el mapa de vaixells; guanyem un horari que funciona.</p>
@@ -127,15 +212,15 @@
     </ol>
   </section>
 
-  <!-- 04: public decision log -->
+  <!-- 06: public decision log -->
   <section id="decisions">
     <div class="sec-head">
-      <span class="num">04</span>
+      <span class="num">06</span>
       <h2 class="title">Decisions</h2>
       <p class="aside small muted">Totes les decisions del projecte, amb el motiu. Les últimes: <a href="#">veure-les totes</a>.</p>
     </div>
     <ul class="dec">
-      <li><span class="d">7 des.</span><span>El punt del giny actual és taronja, al costat de la roda taronja.</span></li>
+      <li><span class="d signal">7 des.</span><span>El punt del giny actual és taronja, al costat de la roda taronja.</span></li>
       <li><span class="d">7 des.</span><span>L'alarma viu dins el rellotge: prems la roda i la poses.</span></li>
       <li><span class="d">7 des.</span><span>Sense avisos d'incidències al metro: l'API de TMB no en dona.</span></li>
       <li><span class="d">7 des.</span><span>Una sola reixeta de 12 columnes per a totes les pantalles.</span></li>
@@ -146,17 +231,23 @@
     </ul>
   </section>
 
-  <!-- 05: photos to come -->
+  <!-- 07: pictures -->
   <section id="fotos">
     <div class="sec-head">
-      <span class="num">05</span>
-      <h2 class="title">Fotos</h2>
-      <p class="aside small muted">Les imatges d'aquesta pàgina encara són renders. Les fotos reals arribaran amb les peces.</p>
+      <span class="num">07</span>
+      <h2 class="title">Imatges</h2>
+      <p class="aside small muted">Encara no hi ha objecte: són renders generats amb Gemini a partir del primer esbós. Les fotos reals els aniran substituint a mesura que arribin les peces.</p>
     </div>
-    <div class="grid photos">
-      <div class="slot"><div class="ph-box">Pendent · Arriba la placa</div></div>
-      <div class="slot"><div class="ph-box">Pendent · La roda, connectada</div></div>
-      <div class="slot"><div class="ph-box">Pendent · Primera impressió de la carcassa</div></div>
+    <div class="photos">
+      <figure class="shot"><img src="img/v2-01-hero.jpg" alt="andana sobre una taula amb el rellotge a la pantalla" loading="lazy"><figcaption><span class="tag">Render</span><span>01 · Sobre la taula</span></figcaption></figure>
+      <figure class="shot"><img src="img/v2-02-side-paper.jpg" alt="Perfil lateral d'andana sobre fons clar, amb la roda taronja" loading="lazy"><figcaption><span class="tag">Render</span><span>02 · De costat</span></figcaption></figure>
+      <figure class="shot"><img src="img/v1-02-side.jpg" alt="Perfil lateral amb la roda taronja" loading="lazy"><figcaption><span class="tag">Render</span><span>03 · De costat, primera versió</span></figcaption></figure>
+      <figure class="shot"><img src="img/v1-03-front.jpg" alt="Vista frontal de la pantalla i el mentó inferior" loading="lazy"><figcaption><span class="tag">Render</span><span>04 · De front</span></figcaption></figure>
+      <figure class="shot"><img src="img/v1-04-hand-on-knob.jpg" alt="Una mà girant la roda taronja" loading="lazy"><figcaption><span class="tag">Render</span><span>05 · La roda</span></figcaption></figure>
+      <figure class="shot"><img src="img/v1-05-top-detail.jpg" alt="Detall de la part superior de la carcassa" loading="lazy"><figcaption><span class="tag">Render</span><span>06 · Detall de dalt</span></figcaption></figure>
+      <figure class="shot"><img src="img/v1-06-in-context.jpg" alt="andana en un escriptori de treball" loading="lazy"><figcaption><span class="tag">Render</span><span>07 · A l'escriptori</span></figcaption></figure>
+      <figure class="shot"><div class="ph-box"><span><span class="signal">Pròxima</span><br>Arriba la placa</span></div><figcaption><span class="tag">Foto</span><span>08 · Fase 2</span></figcaption></figure>
+      <figure class="shot"><div class="ph-box"><span>Pendent<br>Primera impressió de la carcassa</span></div><figcaption><span class="tag">Foto</span><span>09 · Fase 6</span></figcaption></figure>
     </div>
   </section>
 
@@ -171,37 +262,52 @@
 </div>
 
 <script>
-  /* live device: preloaded screens, swap in one frame; wheel or arrow keys act as the knob */
+  /* live device. Click a widget or let it play (6 s each). No wheel: the page scrolls normally.
+     The screens slide vertically; the dots stay fixed, like on the device. */
   (function () {
     var files = ['01-clock-weather', '02-metro', '03-planes', '04-ships', '05-my-day'];
-    var device = document.getElementById('device'), items = document.querySelectorAll('#wlist li');
-    var frames = files.map(function (f) {
+    var DURATION = 6000;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var frame = document.getElementById('frame'), device = document.getElementById('device');
+    var stage = document.getElementById('stage'), track = document.getElementById('track'), dotsEl = document.getElementById('dots');
+    var items = Array.prototype.slice.call(document.querySelectorAll('#wlist li'));
+    var dots = files.map(function (f, n) {
       var el = document.createElement('iframe');
-      el.src = '../mockups/' + f + '.html?embed&lang=ca&nav=dots';
-      el.tabIndex = -1;
-      device.appendChild(el);
-      return el;
+      el.src = '../mockups/' + f + '.html?embed&lang=ca&nav=none';
+      el.tabIndex = -1; el.title = items[n].textContent;
+      el.style.top = (n * 600) + 'px';
+      track.appendChild(el);
+      var d = document.createElement('span'); d.className = 'dot'; dotsEl.appendChild(d); return d;
     });
-    var index = 0;
-    function fit() {
-      var s = device.clientWidth / 1024;
-      frames.forEach(function (f) { f.style.transform = 'scale(' + s + ')'; });
+    var index = 0, elapsed = 0, paused = false, last = performance.now();
+
+    function fit() { stage.style.transform = 'scale(' + device.clientWidth / 1024 + ')'; }
+    function show(i, wrap) {
+      var n = files.length;
+      index = wrap ? (i + n) % n : Math.max(0, Math.min(n - 1, i));
+      track.style.transform = 'translateY(' + (-index * 600) + 'px)';
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === index); });
+      items.forEach(function (li, k) { li.classList.toggle('on', k === index); li.querySelector('.bar').style.width = '0'; });
+      elapsed = 0;
     }
-    function show(i) {
-      index = Math.max(0, Math.min(files.length - 1, i));
-      frames.forEach(function (f, n) { f.classList.toggle('on', n === index); });
-      items.forEach(function (li, n) { li.classList.toggle('on', n === index); });
+    function tick(now) {
+      var dt = now - last; last = now;
+      if (!paused && !reduce) {
+        elapsed += dt;
+        items[index].querySelector('.bar').style.width = Math.min(100, elapsed / DURATION * 100) + '%';
+        if (elapsed >= DURATION) show(index + 1, true);
+      }
+      requestAnimationFrame(tick);
     }
-    var lock = 0;
-    device.addEventListener('wheel', function (e) {
-      e.preventDefault();
-      if (Date.now() - lock < 250) return;
-      lock = Date.now();
-      show(index + (e.deltaY > 0 ? 1 : -1));
-    }, { passive: false });
     items.forEach(function (li, n) { li.addEventListener('click', function () { show(n); }); });
+    [frame, document.getElementById('wlist')].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { paused = true; });
+      el.addEventListener('mouseleave', function () { paused = false; });
+    });
     window.addEventListener('resize', fit);
-    fit(); show(0);
+    if (reduce) track.style.transition = 'none';
+    fit(); show(0); requestAnimationFrame(tick);
+    window.__andanaShow = show; /* for testing */
   })();
 </script>
 </body>
