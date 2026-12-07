@@ -4,6 +4,8 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Website analytics: Cloudflare Web Analytics.** Cookie-free and without personal data, so no cookie banner is needed.
+- **Repo made public and website live at https://andana.quicodomingo.com** (GitHub Pages, deployed by Actions on every push that touches the site). All commits use quicodomingo@gmail.com; history rewritten once to replace the work email before going public.
 - **Website page dots, a wink to the device.** Vertical dots fixed in the right margin of the home page, one per section, the current one orange (same rule as the device). Hover shows the section name, click jumps to it. Hidden on phones (no right margin).
 - **Website menu is sticky and anchor links scroll smoothly** (off when the visitor asks for reduced motion). Sections land just below the menu.
 - **Website responsive before deploying.** Two breakpoints: tablet (up to 1080 px) stacks the blocks with the headline first; phone (up to 720 px) uses 20 px margins, 36 px display type, a sideways-scrolling section menu, the device screen above its list, the parts table as small cards and no date column on the status board.

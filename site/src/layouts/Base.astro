@@ -28,6 +28,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:image" content={new URL(image, Astro.site)}>
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <!-- Cloudflare Web Analytics: cookie-free, no personal data -->
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f766c2a427e44b74a8e170a3bf21282f"}'></script>
 </head>
 <body>
 <div class="wrap">
