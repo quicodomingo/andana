@@ -4,6 +4,8 @@ Short log of decisions and why. Newest first. Format: date, decision, reason.
 
 ## 2026-12-07
 
+- **Website: Catalan first** (then Spanish and English), **voice "we"** (Quico and AI), with AI's and Quico's parts credited concretely in every post. **The decisions log is a public page.** Mockups and renders for now; Quico adds real photos as the build happens.
+- **Website direction: a 1960s Braun product leaflet or Vitsœ catalogue crossed with an engineer's notebook.** Paper theme, spec table, status board, numbered log entries, live device mockups; no landing-page patterns.
 - **L9 keeps its official orange** (`#FB712B`), even though it is close to `signal`: a line badge is information people recognise.
 - **No incident strip and no delays on the metro widget in v1.** Tested the TMB real-time API: it gives destination and the next 2 trains per platform, but no delay field and there is no alerts API. The delay style can come back for sources that have delays (Rodalies, buses).
 - **The current widget's dot is orange.** Every screen keeps one constant orange touch, next to the orange knob, taking the role the needle had in the design system. Content still only turns orange to say "act now".

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>andana · Una pantalla d'escriptori de codi obert</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="wordmark" href="index.html">andana</a>
+    <nav>
+      <a href="#diari">Diari</a>
+      <a href="#ginys">Ginys</a>
+      <a href="#decisions">Decisions</a>
+      <span class="soon">Construcció · aviat</span>
+      <a href="https://github.com/quicodomingo/andana">GitHub</a>
+    </nav>
+    <div class="lang"><a class="on" href="#">ca</a><a href="#">es</a><a href="#">en</a></div>
+  </header>
+
+  <!-- the product, leaflet style: picture left, sheet right -->
+  <div class="hero grid">
+    <figure>
+      <img src="img/v1-01-hero.jpg" alt="andana sobre una taula de fusta, amb la roda taronja al costat dret i el nom a la pantalla">
+      <figcaption><span class="tag">Render</span><span>v1 · 7 de desembre de 2026 · imatge generada amb Gemini, encara no és l'objecte real</span></figcaption>
+      <table class="spec spec-below">
+        <tr><th>Pantalla</th><td>7 polzades, 1024 × 600, IPS</td></tr>
+        <tr><th>Control</th><td>Una roda al costat dret: girar, prémer, mantenir premut</td></tr>
+        <tr><th>Xip</th><td>ESP32-P4 amb ESP32-C6 (Wi-Fi 6)</td></tr>
+        <tr><th>Dades</th><td>Directament de cada font. Sense servidor propi</td></tr>
+        <tr><th>Idiomes</th><td>Català, castellà, anglès</td></tr>
+        <tr><th>Llicència</th><td>Codi MIT · maquinari i documents CC BY-SA 4.0</td></tr>
+      </table>
+    </figure>
+    <div class="text">
+      <div class="label muted">Fitxa 01 · Fase 1 de 7</div>
+      <h1 class="display">Una pantalla d'escriptori de codi obert. Dissenyada amb IA. Construeix la teva.</h1>
+      <p>andana mostra una cosa cada vegada: el proper metro, els avions que passen per sobre, els vaixells del port, el teu dia, el temps. Una sola roda ho controla tot. No hi ha servidors ni comptes: l'aparell va a buscar les dades directament a la font.</p>
+      <p class="muted">La fem amb IA a cada pas i ho expliquem tot aquí: què ha fet la IA, què ha decidit una persona i què ha sortit malament.</p>
+
+    </div>
+  </div>
+
+  <!-- 01: the device, live -->
+  <section id="ginys">
+    <div class="sec-head">
+      <span class="num">01</span>
+      <h2 class="title">Com es fa servir</h2>
+      <p class="aside small muted">Aquestes són les pantalles reals, a 1024 × 600, amb dades de demostració. Fes girar la roda del ratolí sobre la pantalla, com si fos la roda d'andana.</p>
+    </div>
+    <div class="grid device-area">
+      <div class="list">
+        <ol class="wlist" id="wlist">
+          <li class="on"><span class="n">1</span><span>Rellotge i temps</span></li>
+          <li><span class="n">2</span><span>Metro i bus</span></li>
+          <li><span class="n">3</span><span>Avions a sobre</span></li>
+          <li><span class="n">4</span><span>Vaixells al port</span></li>
+          <li><span class="n">5</span><span>El meu dia</span></li>
+        </ol>
+        <dl class="howto small">
+          <dt>Girar</dt><dd>Canvia de giny. El punt taronja de la dreta indica on ets.</dd>
+          <dt>Prémer</dt><dd>Entra al giny. Al rellotge, posa l'alarma.</dd>
+          <dt>Mantenir premut</dt><dd>Ajustos ràpids: brillantor, mode nit, idioma.</dd>
+        </dl>
+      </div>
+      <div class="device-col">
+        <div class="frame"><div class="device" id="device"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: status board -->
+  <section id="estat">
+    <div class="sec-head">
+      <span class="num">02</span>
+      <h2 class="title">Estat del projecte</h2>
+      <p class="aside small muted">Set fases, de la idea a una andana que qualsevol pugui construir amb la documentació.</p>
+    </div>
+    <table class="board">
+      <tr><th class="label muted">Fase</th><th class="label muted">Què</th><th class="label muted">Estat</th><th class="label muted when">Data</th></tr>
+      <tr class="done"><td class="ph">0</td><td class="what">Repositori i documents</td><td class="st">Fet</td><td class="when">6 des. 2026</td></tr>
+      <tr class="now"><td class="ph">1</td><td class="what">Disseny, maquetes i web</td><td class="st">En curs</td><td class="when">des. 2026</td></tr>
+      <tr><td class="ph">2</td><td class="what">Posada en marxa del maquinari</td><td class="st">Esperant les peces</td><td class="when"></td></tr>
+      <tr><td class="ph">3</td><td class="what">Programari base i primer giny</td><td class="st">Pendent</td><td class="when"></td></tr>
+      <tr><td class="ph">4</td><td class="what">Els cinc ginys de la v1</td><td class="st">Pendent</td><td class="when"></td></tr>
+      <tr><td class="ph">5</td><td class="what">Ajustos i ginys fets amb IA</td><td class="st">Pendent</td><td class="when"></td></tr>
+      <tr><td class="ph">6</td><td class="what">Carcassa impresa en 3D</td><td class="st">Pendent</td><td class="when"></td></tr>
+      <tr><td class="ph">7</td><td class="what">Publicació i guia de construcció</td><td class="st">Pendent</td><td class="when"></td></tr>
+    </table>
+  </section>
+
+  <!-- 03: notebook -->
+  <section id="diari">
+    <div class="sec-head">
+      <span class="num">03</span>
+      <h2 class="title">Diari</h2>
+      <p class="aside small muted">Un registre per cada pas. Cada entrada diu què ha fet la IA i què ha decidit una persona.</p>
+    </div>
+    <ol class="log">
+      <li>
+        <div class="id"><b>003</b><span class="small muted">7 de desembre de 2026</span></div>
+        <div class="body">
+          <h3><a href="#">Les dades del port, millor que l'AIS</a></h3>
+          <p class="muted">El servei de posicions de vaixells que volíem fer servir tanca el 31 de desembre. Les dades obertes del Port de Barcelona són gratuïtes, no demanen clau i diuen més: naviliera, origen, destinació i terminal. Perdem el mapa de vaixells; guanyem un horari que funciona.</p>
+        </div>
+        <dl class="credit"><dt>IA</dt><dd>Va trobar el tancament i va llegir els conjunts de dades.</dd><dt>Quico</dt><dd>Arribades i sortides, amb tota la informació del vaixell.</dd></dl>
+      </li>
+      <li>
+        <div class="id"><b>002</b><span class="small muted">7 de desembre de 2026</span></div>
+        <div class="body">
+          <h3><a href="registre-002.html">Un 1 que no estava al seu lloc</a></h3>
+          <p class="muted">A 160 px, el dígit 1 té 17 px d'aire a l'esquerra, i totes les hores semblaven sagnades. Vam mesurar la tipografia i vam fixar una regla: els números grans s'alineen pel que es veu, no per la caixa.</p>
+        </div>
+        <dl class="credit"><dt>IA</dt><dd>Va mesurar els glifs i va corregir les sis pantalles.</dd><dt>Quico</dt><dd>Va veure que alguna cosa no quadrava.</dd></dl>
+      </li>
+      <li>
+        <div class="id"><b>001</b><span class="small muted">6 de desembre de 2026</span></div>
+        <div class="body">
+          <h3><a href="#">La idea: una pantalla a l'estil de Dieter Rams, feta amb IA</a></h3>
+          <p class="muted">Una pantalla per al metro, els avions i els vaixells del port, amb una sola roda. Primer document de projecte, primeres imatges i una condició: res no pot dependre d'un servidor nostre.</p>
+        </div>
+        <dl class="credit"><dt>IA</dt><dd>Especificació, pla per fases i primeres imatges.</dd><dt>Quico</dt><dd>La idea, el nom i la roda al costat.</dd></dl>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 04: public decision log -->
+  <section id="decisions">
+    <div class="sec-head">
+      <span class="num">04</span>
+      <h2 class="title">Decisions</h2>
+      <p class="aside small muted">Totes les decisions del projecte, amb el motiu. Les últimes: <a href="#">veure-les totes</a>.</p>
+    </div>
+    <ul class="dec">
+      <li><span class="d">7 des.</span><span>El punt del giny actual és taronja, al costat de la roda taronja.</span></li>
+      <li><span class="d">7 des.</span><span>L'alarma viu dins el rellotge: prems la roda i la poses.</span></li>
+      <li><span class="d">7 des.</span><span>Sense avisos d'incidències al metro: l'API de TMB no en dona.</span></li>
+      <li><span class="d">7 des.</span><span>Una sola reixeta de 12 columnes per a totes les pantalles.</span></li>
+      <li><span class="d">7 des.</span><span>La L9 conserva el seu taronja oficial.</span></li>
+      <li><span class="d">7 des.</span><span>Indicador de posició: punts verticals, al costat de la roda.</span></li>
+      <li><span class="d">6 des.</span><span>La roda va al costat dret, no a sobre.</span></li>
+      <li><span class="d">6 des.</span><span>Català, castellà i anglès des del primer dia.</span></li>
+    </ul>
+  </section>
+
+  <!-- 05: photos to come -->
+  <section id="fotos">
+    <div class="sec-head">
+      <span class="num">05</span>
+      <h2 class="title">Fotos</h2>
+      <p class="aside small muted">Les imatges d'aquesta pàgina encara són renders. Les fotos reals arribaran amb les peces.</p>
+    </div>
+    <div class="grid photos">
+      <div class="slot"><div class="ph-box">Pendent · Arriba la placa</div></div>
+      <div class="slot"><div class="ph-box">Pendent · La roda, connectada</div></div>
+      <div class="slot"><div class="ph-box">Pendent · Primera impressió de la carcassa</div></div>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <div class="grid">
+      <div><b>andana</b>Barcelona, 2026. Un projecte de Quico Domingo, fet amb Claude, Claude Code i Gemini.</div>
+      <div><b>Llicències</b>Codi MIT. Maquinari, disseny i documents CC BY-SA 4.0. Tipografia Hanken Grotesk, SIL Open Font License.</div>
+      <div><b>Dades</b>Port de Barcelona (CC BY-SA 4.0). TMB. Open-Meteo. Cada font es cita a la pantalla Quant a.</div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  /* live device: preloaded screens, swap in one frame; wheel or arrow keys act as the knob */
+  (function () {
+    var files = ['01-clock-weather', '02-metro', '03-planes', '04-ships', '05-my-day'];
+    var device = document.getElementById('device'), items = document.querySelectorAll('#wlist li');
+    var frames = files.map(function (f) {
+      var el = document.createElement('iframe');
+      el.src = '../mockups/' + f + '.html?embed&lang=ca&nav=dots';
+      el.tabIndex = -1;
+      device.appendChild(el);
+      return el;
+    });
+    var index = 0;
+    function fit() {
+      var s = device.clientWidth / 1024;
+      frames.forEach(function (f) { f.style.transform = 'scale(' + s + ')'; });
+    }
+    function show(i) {
+      index = Math.max(0, Math.min(files.length - 1, i));
+      frames.forEach(function (f, n) { f.classList.toggle('on', n === index); });
+      items.forEach(function (li, n) { li.classList.toggle('on', n === index); });
+    }
+    var lock = 0;
+    device.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      if (Date.now() - lock < 250) return;
+      lock = Date.now();
+      show(index + (e.deltaY > 0 ? 1 : -1));
+    }, { passive: false });
+    items.forEach(function (li, n) { li.addEventListener('click', function () { show(n); }); });
+    window.addEventListener('resize', fit);
+    fit(); show(0);
+  })();
+</script>
+</body>
+</html>

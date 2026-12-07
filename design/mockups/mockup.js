@@ -103,7 +103,7 @@
       renderNav(el, nav, page.count, page.index);
     }
     if (!embed && page) toolbar();
-    alignInk();
+    if (!params.has("noink")) alignInk();
   });
 
   /* Optical alignment: shift each big number left by its first glyph's side bearing,

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registre 002 · Un 1 que no estava al seu lloc · andana</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="wordmark" href="index.html">andana</a>
+    <nav>
+      <a href="index.html#diari">Diari</a>
+      <a href="index.html#ginys">Ginys</a>
+      <a href="index.html#decisions">Decisions</a>
+      <span class="soon">Construcció · aviat</span>
+      <a href="https://github.com/quicodomingo/andana">GitHub</a>
+    </nav>
+    <div class="lang"><a class="on" href="#">ca</a><a href="#">es</a><a href="#">en</a></div>
+  </header>
+
+  <div class="article-head grid">
+    <div class="meta">
+      <div class="label signal">Registre 002</div>
+      <div class="small muted">7 de desembre de 2026<br>Fase 1 · Disseny<br>4 minuts de lectura</div>
+    </div>
+    <h1 class="display">Un 1 que no estava al seu lloc</h1>
+  </div>
+
+  <div class="article grid">
+    <div class="prose">
+      <p>Les maquetes de les pantalles ja eren a la mida real, 1024 × 600, i a primer cop d'ull tot estava ben alineat al marge esquerre. En Quico va mirar el rellotge i va dir que alguna cosa no quadrava. Tenia raó: l'hora semblava sagnada, uns quants píxels més a la dreta que «Barcelona» i que la data.</p>
+      <p>No era la reixeta. Totes tres línies començaven exactament a 112 px de la vora. El problema era dins la lletra.</p>
+
+      <h2>Mesurar en lloc de mirar</h2>
+      <p>Cada caràcter d'una tipografia viu dins una caixa, i entre la caixa i el traç hi ha una mica d'aire. A mides petites no es nota. A 160 px, la mida dels números grans d'andana, sí. Vam demanar al navegador les mides reals de cada glif de Hanken Grotesk:</p>
+
+      <table class="measure">
+        <tr><th>Glif</th><th>Mida</th><th class="r">Aire a l'esquerra</th></tr>
+        <tr><td>1</td><td>160 px</td><td class="r">16,6 px</td></tr>
+        <tr><td>0</td><td>160 px</td><td class="r">7,7 px</td></tr>
+        <tr><td>4</td><td>160 px</td><td class="r">2,1 px</td></tr>
+        <tr><td>B, D, H</td><td>40 px</td><td class="r">3,0 px</td></tr>
+        <tr><td>B, H</td><td>24 px</td><td class="r">1,8 px</td></tr>
+      </table>
+
+      <p>Un 1 a 160 px comença gairebé 17 px a la dreta de la seva caixa. Les lletres de sota, només 2 o 3. Per això «16:30» semblava fora de lloc i «4» no ho hauria semblat.</p>
+    </div>
+
+    <aside class="side">
+      <dl class="credit">
+        <dt>IA</dt><dd>Va mesurar els glifs, va escriure la correcció i la va aplicar a les sis pantalles.</dd>
+        <dt>Quico</dt><dd>Va veure el problema en una captura i va demanar revisar totes les pantalles.</dd>
+        <dt>Fitxers</dt><dd><a href="https://github.com/quicodomingo/andana/tree/main/design/mockups">design/mockups</a></dd>
+      </dl>
+    </aside>
+
+    <div class="wide">
+      <figure>
+        <div class="crop"><img src="img/log002-before.png" alt="Abans: l'hora 16:30 comença més a la dreta que el text de sobre i de sota"></div>
+        <figcaption><span class="tag">Abans</span><span>Alineat per la caixa. La línia discontínua és el marge.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="crop"><img src="img/log002-after.png" alt="Després: l'hora 16:30 comença al mateix marge que el text"></div>
+        <figcaption><span class="tag">Després</span><span>Alineat pel traç</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="prose">
+      <h2>La regla</h2>
+      <p>Els números grans s'alineen pel que es veu, no per la caixa. Cada número es desplaça a l'esquerra tant com l'aire del seu primer dígit. Al dispositiu, el programari llegirà aquesta mesura de les dades de la tipografia, així que funcionarà amb qualsevol hora.</p>
+      <p>De passada vam trobar una bona notícia: els deu dígits de Hanken Grotesk ja fan tots el mateix ample, 89,6 px a 160 px. Les hores no ballaran quan canviïn els minuts, i no cal modificar la tipografia.</p>
+      <p>I una segona regla, per a la vertical: els espais es mesuren de la línia base d'un text a l'alçada de les majúscules del següent. 32 px per sobre i per sota del número gran.</p>
+    </div>
+  </div>
+
+  <nav class="pager">
+    <a href="#">← Registre 001 · La idea</a>
+    <a href="#">Registre 003 · Les dades del port →</a>
+  </nav>
+
+  <footer class="colophon">
+    <div class="grid">
+      <div><b>andana</b>Barcelona, 2026. Un projecte de Quico Domingo, fet amb Claude, Claude Code i Gemini.</div>
+      <div><b>Llicències</b>Codi MIT. Maquinari, disseny i documents CC BY-SA 4.0. Tipografia Hanken Grotesk, SIL Open Font License.</div>
+      <div><b>Dades</b>Port de Barcelona (CC BY-SA 4.0). TMB. Open-Meteo. Cada font es cita a la pantalla Quant a.</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
