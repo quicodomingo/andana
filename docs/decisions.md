@@ -2,8 +2,27 @@
 
 Short log of decisions and why. Newest first. Format: date, decision, reason.
 
+## 2026-12-08
+
+- **Overlays for quick settings and the alarm.** Full screens on top of the widgets, without navigation dots, that take the knob until they close (long press, or 20 s without input). Quick settings: brightness, night mode (off or from 21, 22, 23 or 00 h to 07 h), language, about, and a real QR code to `http://andana.local`. In lists, turn moves, press changes a row (its value is underlined in orange instead of the bar), press again to finish.
+- **Alarm set:** hour, minute (1 min steps), repeat (Mon–Fri, every day, once), snooze (5 to 30 min), on/off; press after the last field saves, long press cancels. **Alarm ringing:** time in orange, today's weather, press stops, turn snoozes; stops by itself after 10 min.
+- **Boot sequence as in the design system** (about 3.5 s), with the wordmark as a fourth bitmap font holding only "a", "n" and "d" at 104 px.
+- **The en dash (–) is in the device fonts** for ranges like "Mon–Fri" and "22–07 h". Em dashes stay out.
+- **Pixel art widget added to the roadmap (Phase 5).** A picture of big square pixels, drawn on the settings site or made by an AI assistant: a fun, visual demo of AI-made widgets. Grid size and palette still to decide with the design system.
+- **Metro: long destinations end with "…"** in the right column (e.g. "Zona Univer…"). Accepted as is.
+- **Firmware starts in a desktop simulator before the board arrives.** Same LVGL screen code in a 1024×600 SDL window on the Mac, with live data; only `sim/` (window, knob, HTTPS) is replaced on the device. The UI is done by the time the board arrives (24 Dec) and Phase 2 only checks the hardware.
+- **LVGL 9.6.0, pinned.** Latest stable. If the Waveshare BSP needs an older 9.x, the code keeps the version differences in one helper (`theme::visible`).
+- **Firmware in C++17 with cJSON.** C++ matches the native widget interface in the spec; cJSON ships with ESP-IDF, so the data code is the same on both.
+- **Knob in the simulator:** mouse wheel or arrow keys turn, Enter or the wheel button press, hold 0.6 s for a long press. Read from SDL events directly, not through LVGL groups, so the device's I2C encoder plugs in behind the same `platform::knob_poll()`.
+- **Device fonts generated with lv_font_conv 1.5.3** from Hanken Grotesk 500 (Fontsource Latin file, SIL OFL), 4 bpp, compressed: 24 and 40 px with Latin-1 plus ’ “ ” • − €; 160 px with digits, colon, degree and minus only.
+- **Weather pictograms drawn by Chrome from `design/mockups/pictograms.js`** at 40 and 96 px and stored as alpha bitmaps, recoloured to `text` on screen. One drawing for mockups and device; no scaling.
+- **Text is placed by baseline and ink**, following the design system: every label sits on the 32 px grid and its first glyph's ink, not its box, touches the margin (`theme::Text`).
+- **Network on its own thread.** Widgets fetch on their own interval (weather 15 min, metro 30 s) and the screen reads the last good data. Metro minutes count down every second using the server's clock, and the last departures stay on screen through a short network failure.
+- **Weather from Open-Meteo** (no key, CC BY 4.0). Credit goes in the About screen.
+
 ## 2026-12-07
 
+- **Board ordered: Waveshare ESP32-P4-WIFI6-Touch-LCD-7B, arriving 2026-12-24.** Considered the 5" 720×1280 version and rejected it: portrait-native panel (needs 90° software rotation), smaller to read from a distance, all designs are 1024×600, and a third-party seller.
 - **Website analytics: Cloudflare Web Analytics.** Cookie-free and without personal data, so no cookie banner is needed.
 - **Repo made public and website live at https://andana.quicodomingo.com** (GitHub Pages, deployed by Actions on every push that touches the site). All commits use quicodomingo@gmail.com; history rewritten once to replace the work email before going public.
 - **Website page dots, a wink to the device.** Vertical dots fixed in the right margin of the home page, one per section, the current one orange (same rule as the device). Hover shows the section name, click jumps to it. Hidden on phones (no right margin).

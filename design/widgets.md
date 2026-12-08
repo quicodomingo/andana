@@ -45,6 +45,9 @@ These are the same blocks the JSON widgets will use (`big-number`, `list`, `list
 | Rodalies / FGC | Minutes to next train | Next departures | list-with-badge |
 | Tides and waves | Wave height | Wind, water temperature | big-number |
 | Quote of the day | None | The quote | text |
+| Pixel art | A small pixel image, full screen | None | pixel-art (new block) |
+
+**Pixel art (added 2026-12-08).** A picture made of big square pixels: drawn on the settings site, sent from a phone, or made by an AI assistant from a prompt ("a tram at night"). A good AI-authoring demo, since a pixel grid is plain data. To decide with the design system: grid size (e.g. 32 × 18 cells of 24 px), and the palette (the screen colours only, or a small extra palette as an exception to "one orange per view").
 
 ## What the mockups taught us
 

@@ -33,3 +33,8 @@ __pycache__/
 # Flash backups (large, device specific)
 *.bin.backup
 backups/
+
+# Firmware simulator build and local tools
+firmware/build/
+firmware/fonts/.tools/
+firmware/.cache/

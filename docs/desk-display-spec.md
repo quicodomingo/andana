@@ -200,6 +200,7 @@ Verify every endpoint, licence and rate limit before implementing. Users bring t
 - Rodalies or FGC trains (if their APIs allow)
 - Tides or waves at the beach
 - Quote of the day
+- **Pixel art** (planned, Phase 5): a small image of big square pixels, drawn on the settings site or made by an AI assistant. Needs a new `pixel-art` block; grid size and palette to be decided with the design system
 
 Demo and mockup data uses real Barcelona places and lines.
 
@@ -351,6 +352,7 @@ Four tracks run in parallel. Phase numbers below are the order inside each track
 ### Phase 5: Widget platform
 - Settings site served by the device (`andana.local`): widgets, order, timing, location, keys, calendars, language.
 - JSON widget runtime with the initial blocks; schema and validator; 3 example JSON widgets from the brainstorm.
+- **Pixel art widget:** a `pixel-art` block and a simple pixel editor on the settings site; images can also come from an AI prompt.
 - Simulator (HTML first), AI widget kit, gallery with "Install on my Andana" and knob confirmation.
 - OTA updates from GitHub Releases.
 - **Done when:** someone creates a widget with an AI assistant, previews it in the simulator and installs it from the gallery without reflashing.
