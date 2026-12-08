@@ -80,7 +80,7 @@ export const t = {
     make: {
       title: 'Qualsevol pot fer un giny',
       aside: "Un giny és una pantalla d'andana: el metro, el temps, el teu dia. No cal saber programar per fer-ne un de nou. Només cal saber què vols veure.",
-      lead: 'Li expliques a una IA què vols veure. Ella escriu el giny. Tu prems la roda.',
+      lead: 'Li expliques a una IA què vols veure. Ella escriu el giny.',
       steps: [
         ['Explica què vols veure.', 'A Claude, ChatGPT o la IA que facis servir, amb les teves paraules.'],
         ['La IA escriu el giny.', "Li donem una guia pensada per a IA, exemples i les regles de disseny, perquè el giny sembli d'andana."],
@@ -207,7 +207,7 @@ export const t = {
     make: {
       title: 'Cualquiera puede hacer un widget',
       aside: 'Un widget es una pantalla de andana: el metro, el tiempo, tu día. No hace falta saber programar para hacer uno nuevo. Solo hace falta saber qué quieres ver.',
-      lead: 'Le explicas a una IA qué quieres ver. Ella escribe el widget. Tú pulsas la rueda.',
+      lead: 'Le explicas a una IA qué quieres ver. Ella escribe el widget.',
       steps: [
         ['Explica qué quieres ver.', 'A Claude, ChatGPT o la IA que uses, con tus palabras.'],
         ['La IA escribe el widget.', 'Le damos una guía pensada para IA, ejemplos y las reglas de diseño, para que el widget parezca de andana.'],
@@ -334,7 +334,7 @@ export const t = {
     make: {
       title: 'Anyone can make a widget',
       aside: 'A widget is one andana screen: the metro, the weather, your day. You do not need to code to make a new one. You only need to know what you want to see.',
-      lead: 'You tell an AI what you want to see. It writes the widget. You press the knob.',
+      lead: 'You tell an AI what you want to see. It writes the widget.',
       steps: [
         ['Say what you want to see.', 'To Claude, ChatGPT or whichever AI you use, in your own words.'],
         ['The AI writes the widget.', 'We give it a guide written for AI, examples and the design rules, so the widget looks like andana.'],
